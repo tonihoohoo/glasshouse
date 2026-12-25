@@ -6718,6 +6718,18 @@
     "text": "Držite OK: Meni",
     "from": "Hold OK: Menu"
   },
+  "home.tv.keyDetails": {
+    "from": "OK: Details",
+    "text": "OK: Detalji"
+  },
+  "home.tv.detailsKeys": {
+    "from": "Left and right: Other programmes",
+    "text": "Levo i desno: Druge emisije"
+  },
+  "home.tv.noDetails": {
+    "from": "No description for this programme",
+    "text": "Nema opisa za ovu emisiju"
+  },
   "home.tv.keyPlayAs": {
     "text": "Žuti: Reprodukuj kao {format}",
     "from": "Yellow: Play as {format}"

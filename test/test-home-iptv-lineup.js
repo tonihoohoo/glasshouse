@@ -63,7 +63,7 @@ function home(keys, numbers) {
   var from = page.indexOf('  function iptvHost() {'), h = {};
   page.slice(from, page.indexOf('\n  }\n', from)).replace(/^ {4,6}([A-Za-z_$][\w$]*):/gm, function (m, n) { h[n] = noop; return m; });
   h.$ = function (id) { if (!els[id]) { els[id] = el(); els[id].parentNode = el(); } return els[id]; };
-  h.KEY = { left: 37, up: 38, right: 39, down: 40, ok: 13, back: 461, chUp: 33, chDown: 34 };
+  h.KEY = { left: 37, up: 38, right: 39, down: 40, ok: 13, back: 461, chUp: 33, chDown: 34, info: 457 };
   h.state = { col: {}, row: 0 };
   h.tilePreview = { gen: 0 };
   h.previewState = {};
@@ -76,6 +76,7 @@ function home(keys, numbers) {
   h.rowOff = function () { return true; };
   h.postJson = noop;
   h.getJson = function (url, cb) {
+    if (/^\/api\/iptv\/schedule/.test(url) && x.schedule) return x.schedule(url, cb);
     if (url !== '/api/iptv/lineup') return;
     x.reads++;
     var reply = JSON.parse(JSON.stringify(x.lineup));
@@ -85,6 +86,7 @@ function home(keys, numbers) {
     mod + '\nreturn window.TVWebHomeIptvUi;');
   x.api = run(win, doc, h.t, function (fn, ms) { timers.push({ fn: fn, ms: ms }); return timers.length; },
     function (id) { if (id) timers[id - 1].fn = null; }, noop, noop, function () {}, console).install(h);
+  x.el = h.$;
   x.run = function (max) { timers.forEach(function (tm) { var fn = tm.fn; if (fn && tm.ms <= max) { tm.fn = null; fn(); } }); };
   x.api.loadLineup();
   x.open = function (key) { x.api.openPlayer(x.api.lineupItems().filter(function (c) { return c.key === key; })[0]); };
@@ -288,6 +290,69 @@ function home(keys, numbers) {
   w.run(60000);
   assert.strictEqual(w.said(), '', 'never for the TV\u2019s own channels');
   console.log('  \u2713 Connecting to shows only when a channel is slow to start');
+})();
+
+(function () {
+  var now = Date.now(), hour = 3600000, late = [];
+  function list(name) {
+    return [[now - 3 * hour, now - hour, name + ' gone', 'Over'], [now - hour, now + hour, name + ' now', 'What it is about'], [now + hour, now + 2 * hour, name + ' next', '']];
+  }
+  var x = home(['a', 'b', 'plain']);
+  x.lineup.channels.forEach(function (c) { if (c.key !== 'plain') c.tuner = 'cable'; });
+  x.lineup.revision = x.revision = 2;
+  x.schedule = function (url, cb) {
+    var key = /key=(\w+)/.exec(url)[1];
+    if (x.wait) late.push(function () { cb(list(key)); });
+    else cb(key === 'plain' ? [] : list(key));
+  };
+  function shown() { return x.el('player').className; }
+  function text(id) { return x.el(id).textContent; }
+  x.open('a');
+  x.lease();
+  x.run(100);
+  x.key('back');
+  x.key('ok');
+  assert.strictEqual(shown(), 'band');
+  assert.strictEqual(text('bdNow'), 'a now');
+  assert.strictEqual(text('bdDesc'), '', 'no description on the band itself');
+  x.key('ok');
+  assert.strictEqual(shown(), 'band details');
+  assert.strictEqual(text('bdDesc'), 'What it is about');
+  x.key('left');
+  assert.strictEqual(text('bdNow'), 'a now', 'nothing before the one on now');
+  x.key('right');
+  assert.strictEqual(text('bdNow'), 'a next');
+  assert.strictEqual(text('bdDesc'), 'No description for this programme');
+  assert.strictEqual(x.el('bdBar').style.width, '0', 'no progress on one still to come');
+  assert.strictEqual(x.api.player.list, false, 'Left and Right stay with the details');
+  x.key('ok');
+  assert.strictEqual(shown(), '');
+  x.key('info');
+  x.key('info');
+  assert.strictEqual(shown(), 'band details', 'Info does the same');
+  assert.strictEqual(text('bdNow'), 'a now', 'from the one on now again');
+  x.key('back');
+  assert.strictEqual(shown(), '');
+  assert.ok(x.api.player.open, 'Back closes the details, not the player');
+
+  // Changing channel closes them, and an answer for the channel left changes nothing.
+  x.key('ok');
+  x.wait = true;
+  x.key('ok');
+  x.key('chUp');
+  assert.strictEqual(shown(), 'band');
+  late.splice(0).forEach(function (fn) { fn(); });
+  assert.strictEqual(x.on(), 'b');
+  assert.strictEqual(text('bdDesc'), '');
+  x.wait = false;
+
+  // Without listings OK shows and hides the band.
+  x.key('chUp');
+  x.run(1000);
+  assert.strictEqual(x.on(), 'plain');
+  x.key('ok');
+  assert.strictEqual(shown(), '');
+  console.log('  \u2713 the band shows a programme\u2019s details');
 })();
 
 // The names in the panel, and what each row is set to.

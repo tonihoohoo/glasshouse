@@ -6671,17 +6671,34 @@ async function visitHomeInternetTv(browser, base, problems) {
     if (streams.length !== beforeLate) fail('a late format save reopened a player that had been left');
     holdOutput = false;
 
-    // OK shows and hides the band, whichever it was.
+    // OK shows the band, the programme's details and then neither.
     const bandUp = async () => /band/.test(await page.locator('#player').getAttribute('class'));
     const logo = await page.waitForSelector('#bdGlyph img', { state: 'attached' });
-    const wasUp = await bandUp();
+    if (await bandUp()) await key(461);
+    await page.waitForSelector('#player:not(.band)');
     await key(13);
-    await page.waitForSelector(wasUp ? '#player:not(.band)' : '#player.band');
+    await page.waitForSelector('#player.band:not(.details)');
     if (/list/.test(await page.locator('#player').getAttribute('class'))) fail('OK in the player opened the channel list, not the band');
+    const small = (await page.locator('#band').boundingBox()).height;
     await key(13);
-    await page.waitForSelector(wasUp ? '#player.band' : '#player:not(.band)');
+    await page.waitForSelector('#player.band.details');
+    if (!await waitUntil(page, async () => await page.locator('#bdDesc').textContent() === 'Reaction')) fail('OK on the band did not show the programme\'s description');
+    if ((await page.locator('#band').boundingBox()).height <= small) fail('the band did not grow for the description');
+    if (process.env.SHOTDIR) await page.screenshot({ path: process.env.SHOTDIR + '/player-details.png' });
+    await key(13);
+    await page.waitForSelector('#player:not(.band)');
+    // The pointer: a click on the band for the details, one off it to hide the band.
+    await page.mouse.click(960, 300);
+    await page.waitForSelector('#player.band:not(.details)');
+    await page.locator('#bdNow').click();
+    await page.waitForSelector('#player.band.details');
+    await page.mouse.click(960, 300);
+    await page.waitForSelector('#player:not(.band)');
+    await key(13);
+    await page.waitForSelector('#player.band:not(.details)');
+    if (await page.locator('#bdDesc').isVisible()) fail('the description stayed on the band');
     if (!await logo.evaluate(img => img === document.querySelector('#bdGlyph img') && img.naturalWidth > 0)) fail('toggling the banner lost its loaded logo');
-    if (await bandUp()) await key(13);
+    if (await bandUp()) await key(461);
     await page.waitForSelector('#player:not(.band)');
     await key(37);
     await page.waitForSelector('#player.list');
