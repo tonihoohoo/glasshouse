@@ -1911,7 +1911,7 @@ function handleStaticRoute(req, res, u, pathname) {
         // A font is only loaded across origins with this, and the page's is its own.
         'Access-Control-Allow-Origin': '*',
         'Content-Security-Policy': "sandbox allow-scripts; default-src 'none'; script-src 'self' 'unsafe-inline'; " +
-          "style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'"
+          "style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'"
       });
       res.end(req.method === 'HEAD' ? undefined : spBuf);
     });
