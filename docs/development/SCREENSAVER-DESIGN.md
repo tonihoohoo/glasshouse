@@ -287,6 +287,36 @@ Component.onCompleted: {
 Limits are the place to protect the panel: a clock's drift speed has a `min`
 above 0, and no Off.
 
+#### Changes on screen
+
+A change shows the next time the screen saver starts, unless it asks for it.
+`__TVWEB_CHOICE_URL__` is the address that answers `{ "ok": true, "choice":
+"dial=steel&seconds=0" }`, what `__TVWEB_CHOICE__` would be now. An older
+Glasshouse leaves the placeholder as it is, so ask only where it starts with
+`http`:
+
+```qml
+property string choice: "__TVWEB_CHOICE__"      // everything drawn is bound to it
+property string choiceUrl: "__TVWEB_CHOICE_URL__"
+property bool asking: false
+
+Timer {
+    interval: 1000; repeat: true; running: choiceUrl.indexOf("http") === 0
+    onTriggered: {
+        if (asking) return;
+        asking = true;
+        var x = new XMLHttpRequest();
+        x.onreadystatechange = function () {
+            if (x.readyState !== XMLHttpRequest.DONE) return;
+            asking = false;
+            try { var r = JSON.parse(x.responseText); if (r.ok) choice = r.choice; } catch (e) {}
+        };
+        x.open("GET", choiceUrl);
+        x.send();
+    }
+}
+```
+
 #### A preview that follows them
 
 `"previewPage": "preview.html"` names a page in the folder that draws the

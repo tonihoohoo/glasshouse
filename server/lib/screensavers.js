@@ -1593,10 +1593,55 @@ function setSaverSettings(saverId, values, cb) {
   var wrong = saversettings.save(saver, staged ? screensaverChoice(saver) : saver.choices.def, values);
   if (wrong) return cb({ ok: false, error: wrong });
   if (staged) {
-    restageScreensaver();
+    restageSaverSettings(saver);
     restartScreensaverApp(function () {});
   }
   cb({ ok: true });
+}
+
+/*
+ * Only the main file holds the settings. The rest is left alone where it is
+ * what was staged: a slider would otherwise write megabytes for each step, and
+ * take the pictures from under a saver on screen that is loading one.
+ */
+function restageSaverSettings(saver) {
+  try {
+    if (!stagedFilesCurrent(saver)) return restageScreensaver();
+    stageSaverQml(saver, path.join(SCREENSAVER_DIR, 'qml'), fs.readFileSync(path.join(saver.dir, saver.main), 'utf8'),
+      screensaverBrightness(), screensaverChoice(saver), effectiveFromSpecs(effectiveSaverEntitySpecs(saver)),
+      effectiveSaverEntityList(saver), null);
+  } catch (e) {
+    console.error('screensaver: could not put in the settings of ' + saver.id + ': ' + e.message);
+  }
+}
+
+// By the change time, as an unpacked file keeps the date it was packed with.
+function stagedFilesCurrent(saver) {
+  if (saver.fromApp) return false;
+  var qmlDir = path.join(SCREENSAVER_DIR, 'qml');
+  try {
+    return saverFiles(saver.dir).every(function (f) {
+      if (f.rel === MANIFEST) return true;
+      var staged = path.join(qmlDir, f.rel === saver.main ? 'main.qml' : f.rel);
+      return fs.statSync(path.join(saver.dir, f.rel)).ctime.getTime() <= fs.statSync(staged).mtime.getTime();
+    });
+  } catch (e) { return false; }
+}
+
+/*
+ * What __TVWEB_CHOICE__ would be now, for a saver on screen that asks again as
+ * its settings change; null for one without settings. A preview on the TV of a
+ * saver not in use shows its default option, as preview() does.
+ */
+function currentChoiceValue(id) {
+  var e = saverById(id);
+  if (!e || e.problem || !e.settings) return null;
+  return filledChoice(e, stagedScreensaver() === e.id ? screensaverChoice(e) : e.choices.def);
+}
+
+function filledChoice(e, choice) {
+  var value = e.choices.options.filter(function (o) { return o.id === choice; })[0].value;
+  return saversettings.choiceValue(e, choice, value);
 }
 
 function screensaverList() {
@@ -1788,6 +1833,21 @@ function settleScreensaverApp(cb) {
   });
 }
 
+// The saver's main file, filled in, as the staged folder's main.qml.
+function stageSaverQml(e, qmlDir, mainSource, level, choice, effEnts, entityList, previewId) {
+  var qml = oldQt(fillSaverQml(e, mainSource, level, choice, effEnts, entityList));
+  if (!previewId && nowPlayingModule && nowPlayingModule.active()) qml = withNowPlaying(qml, qmlDir);
+  if (previewId) {
+    // Keep the saver above the source in its own app window.
+    qml = qml.replace(/(['"])com\.webos\.app\.screensaver\1/g, JSON.stringify(previewId))
+      .replace(/(['"])_WEBOS_WINDOW_TYPE_SCREENSAVER\1/g, '"_WEBOS_WINDOW_TYPE_OVERLAY"');
+  }
+  if (webos2() && !previewId) {
+    fs.writeFileSync(path.join(qmlDir, WRAPPED_SAVER_FILE), qml);
+    fs.writeFileSync(path.join(qmlDir, 'main.qml'), fs.readFileSync(SAVER_FALLBACK_FILE));
+  } else fs.writeFileSync(path.join(qmlDir, 'main.qml'), qml);
+}
+
 // A saver's whole folder into the staged app's qml folder, its main file as
 // main.qml, with what it asked for in uses filled in.
 function stageSaverContent(e, dir, level, choice, effEnts, entityList, previewId) {
@@ -1834,17 +1894,7 @@ function stageSaverContent(e, dir, level, choice, effEnts, entityList, previewId
     }
   }
   else {
-    var qml = oldQt(fillSaverQml(e, mainSource, level, choice, effEnts, entityList));
-    if (!previewId && nowPlayingModule && nowPlayingModule.active()) qml = withNowPlaying(qml, qmlDir);
-    if (previewId) {
-      // Keep the saver above the source in its own app window.
-      qml = qml.replace(/(['"])com\.webos\.app\.screensaver\1/g, JSON.stringify(previewId))
-        .replace(/(['"])_WEBOS_WINDOW_TYPE_SCREENSAVER\1/g, '"_WEBOS_WINDOW_TYPE_OVERLAY"');
-    }
-    if (webos2() && !previewId) {
-      fs.writeFileSync(path.join(qmlDir, WRAPPED_SAVER_FILE), qml);
-      fs.writeFileSync(path.join(qmlDir, 'main.qml'), fs.readFileSync(SAVER_FALLBACK_FILE));
-    } else fs.writeFileSync(path.join(qmlDir, 'main.qml'), qml);
+    stageSaverQml(e, qmlDir, mainSource, level, choice, effEnts, entityList, previewId);
   }
   return !previewId && (e.runtime === 'web' || saverPlaysVideo(e, mainSource, files));
 }
@@ -2024,9 +2074,12 @@ function fillSaverQml(e, qml, level, choice, effEnts, entityList) {
     qml = qml.replace(/__TVWEB_COLOR__/g, function () { return hex; });
   }
   if (e.choices) {
-    var value = e.choices.options.filter(function (o) { return o.id === choice; })[0].value;
-    var filled = saversettings.choiceValue(e, choice, value);
+    var filled = filledChoice(e, choice);
     qml = qml.replace(/__TVWEB_CHOICE__/g, function () { return filled; });
+  }
+  // Without the token, which an added saver is not given: loopback is enough.
+  if (e.settings) {
+    qml = qml.replace(/__TVWEB_CHOICE_URL__/g, 'http://127.0.0.1:' + port + '/api/screensaver/choice?saver=' + e.id);
   }
   // The hour cycle the clock screen savers draw: the TV's own (lib/clock).
   qml = qml.replace(/__TVWEB_CLOCK12__/g, hour12Fn() ? 'true' : 'false');
@@ -2903,6 +2956,7 @@ module.exports = {
   screensaverList: screensaverList,
   previewFile: previewFile,
   previewPageFile: previewPageFile,
+  currentChoiceValue: currentChoiceValue,
   preview: preview,
   closePreview: closePreview,
   clearOldPreviews: clearOldPreviews,

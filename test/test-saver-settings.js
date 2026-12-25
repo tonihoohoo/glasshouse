@@ -5,6 +5,7 @@
  * Strict ES5: runs on node 0.12.
  */
 var assert = require('assert');
+var fs = require('fs');
 var path = require('path');
 var child = require('child_process');
 var mockEnv = require('./mocks/mock-env');
@@ -106,10 +107,29 @@ pick('steel', function () {
   // 3. What is changed follows the option's value, and going back drops it.
   assert.strictEqual(set({ size: 92, seconds: true, metal: 'gold' }).ok, true);
   assert.strictEqual(picked(), 'dial=steel&metal=gold&size=90&seconds=1');
+  // The same for one on screen that asks, at an address without the token.
+  assert.strictEqual(screensavers.currentChoiceValue('dial'), picked());
+  assert.strictEqual(/pickedUrl: "([^"]*)"/.exec(env.files[path.join(STAGE, 'qml', 'main.qml')])[1],
+    'http://127.0.0.1:8080/api/screensaver/choice?saver=dial');
   assert.strictEqual(dial().settings.changed, true);
   assert.strictEqual(set({ size: 70, metal: 'steel' }).ok, true);
   assert.strictEqual(picked(), 'dial=steel&seconds=1');
   console.log('  ✓ only what is changed follows the option\'s value');
+
+  // The saver's other files are staged again only where they have changed.
+  var other = path.join(STAGE, 'qml', 'preview.html'), statSync = fs.statSync, stagedAt = Infinity;
+  fs.statSync = function (p) {
+    return p.indexOf(STAGE) === 0 ? { mtime: { getTime: function () { return stagedAt; } } } : statSync.apply(fs, arguments);
+  };
+  env.files[other] = 'as staged';
+  set({ size: 80 });
+  assert.strictEqual(picked(), 'dial=steel&size=80&seconds=1');
+  assert.strictEqual(env.files[other], 'as staged');
+  stagedAt = 0;
+  set({ size: 70 });
+  assert.notStrictEqual(String(env.files[other]), 'as staged');
+  fs.statSync = statSync;
+  console.log('  ✓ a change writes the main file alone, unless the saver itself has changed');
 
   // 4. Nothing outside a setting's list or limits is kept.
   [{ size: 200 }, { size: '90' }, { size: null }, { metal: '"; Qt.quit(); "' }, { accent: 'red' }, { accent: '9EC9FF' },
