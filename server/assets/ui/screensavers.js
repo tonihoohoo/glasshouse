@@ -307,7 +307,7 @@ let ssPickKey_ = '';
 function renderSsPick(choices, current, locked) {
   const btn = q('ss-choice'), list = q('ss-pick-list');
   const cur = choices.find(c => c.id === current) || choices[0];
-  btn.innerHTML = (cur.group ? `<span class="grp">${esc(cur.group)}</span>` : '') + esc(cur.label);
+  btn.innerHTML = (cur.group ? `<span class="grp">${esc(cur.groupLabel)}</span>` : '') + esc(cur.label);
   btn.disabled = locked;
   // Rebuilt only when the options or the pick change, so an open list keeps where it is scrolled.
   const key = current + '|' + choices.length + '|' + (choices[0] && choices[0].id);
@@ -317,7 +317,7 @@ function renderSsPick(choices, current, locked) {
   choices.forEach(c => {
     if ((c.group || null) !== group) {
       group = c.group || null;
-      if (group) html += `<div class="ss-pick-head" role="presentation">${esc(group)}</div>`;
+      if (group) html += `<div class="ss-pick-head" role="presentation">${esc(c.groupLabel)}</div>`;
     }
     html += `<div class="ss-pick-opt" role="option" id="ss-opt-${esc(c.id)}" data-id="${esc(c.id)}"
       aria-selected="${c.id === cur.id ? 'true' : 'false'}">${esc(c.label)}</div>`;

@@ -1607,8 +1607,9 @@ function screensaverList() {
       cautions: e.cautions && e.cautions.length ? e.cautions : undefined,
       // The app it comes from, where it is an installed app's.
       fromApp: e.fromApp ? e.appTitle : undefined,
-      // Options to pick from, and the one in use (or its default).
-      choices: e.choices ? e.choices.options.map(function (o) { return { id: o.id, label: o.label, group: o.group }; }) : undefined,
+      // Options to pick from, and the one in use (or its default). groupLabel is
+      // the heading in the page's language; group stays as saver.json has it.
+      choices: e.choices ? e.choices.options.map(function (o) { return { id: o.id, label: o.label, group: o.group, groupLabel: o.group }; }) : undefined,
       choice: e.choices ? (e.id === cur ? screensaverChoice(e) : e.choices.def) : undefined,
       // What the dropdown is called, where the screen saver names it.
       choicesLabel: e.choices ? e.choices.label : undefined,
