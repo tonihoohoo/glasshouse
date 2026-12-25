@@ -227,6 +227,8 @@ async function loadScreensavers() {
   q('ss-news-row').hidden = !(active && active.newsFeeds);
   if (active && active.newsFeeds) renderNewsFeeds('ss-news', active.newsFeeds, !locked);
 
+  renderSsSettings(active, locked);
+
   q('ss-video-row').hidden = !(active && active.videoStyle);
   if (active && active.videoStyle) renderSsVideo(active.videoStyle, locked);
 
@@ -266,7 +268,7 @@ async function loadScreensavers() {
   }
   const extraShelf = q('ss-hero-extra');
   if (extraShelf) {
-    extraShelf.hidden = q('ss-news-row').hidden && q('ss-video-row').hidden && (!poolRow || poolRow.hidden);
+    extraShelf.hidden = q('ss-news-row').hidden && q('ss-video-row').hidden && q('ss-set-row').hidden && (!poolRow || poolRow.hidden);
   }
   /* Where LG's screen saver is built differently from ours, the TV has to
      restart its app manager to move between them, and nothing answers until it
@@ -725,6 +727,7 @@ async function pickSsChoice(id) {
   const cur = q('ss-pick-list').querySelector('[aria-selected="true"]');
   if (cur && cur.dataset.id === id) return;
   q('ss-choice').disabled = true;
+  await ssSettingsFlush();
   await sendCommand('screensaverMode', { mode: ssCurrent, choice: id });
   loadScreensavers();
 }

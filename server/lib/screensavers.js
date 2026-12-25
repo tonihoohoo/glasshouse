@@ -28,6 +28,7 @@ var qmlcheck = require('./qmlcheck');
 var fastscreen = require('./fastscreen');
 var homeWallpapers = require('./home-wallpapers');
 var art = require('./art');
+var saversettings = require('./saversettings');
 
 var SCREENSAVER_APP_ID = 'com.webos.app.screensaver';
 var SCREENSAVER_APP_DIR = '/usr/palm/applications/' + SCREENSAVER_APP_ID;
@@ -296,6 +297,10 @@ function readSaver(root, name) {
   if ((uses.indexOf('choice') !== -1) !== !!e.choices) {
     return problem(msg('srv.saver.choiceUses', '{file}: choices and "choice" in uses go together.', { file: MANIFEST }));
   }
+  if (m.settings !== undefined) {
+    var badSettings = readSettings(m, e);
+    if (badSettings) return problem(badSettings);
+  }
   // A saver's own Home Assistant readings. It is given the address of each, and
   // the server serves those addresses and no others while it is showing.
   if (m.entities !== undefined) {
@@ -405,6 +410,24 @@ function readChoices(c, saverId) {
   }
   if (!out.options.some(function (x) { return x.id === out.def; })) return bad;
   return out;
+}
+
+/*
+ * saver.json's settings, and the values each option starts them at, put on the
+ * entry. They reach the QML with the option's value, so they need choices.
+ * What is wrong with them, or ''.
+ */
+function readSettings(m, e) {
+  if (!e.choices) return msg('srv.saver.settingsChoices', '{file}: settings needs choices, as their values follow the picked option\'s.', { file: MANIFEST });
+  var bad = msg('srv.saver.badSettings', '{file}: settings needs up to 24 of them, each with an id, a name, a type of list, switch, range or color and a default it allows, and options can only give them values they allow.', { file: MANIFEST });
+  e.settings = saversettings.read(m.settings, e.id, manifestText);
+  if (!e.settings) return bad;
+  for (var i = 0; i < e.choices.options.length; i++) {
+    var start = saversettings.readStart(e.settings, m.choices.options[i].settings);
+    if (!start) return bad;
+    e.choices.options[i].start = start;
+  }
+  return '';
 }
 
 /*
@@ -1537,6 +1560,21 @@ function setSaverColor(saverId, colorId, cb) {
   cb({ ok: true, color: preset.id });
 }
 
+// values: { id: value } for the option in use, or null for the option's own.
+function setSaverSettings(saverId, values, cb) {
+  var saver = saverById(saverId);
+  if (!saver) return cb({ ok: false, error: 'unknown screen saver: ' + saverId });
+  if (saver.problem || !saver.settings) return cb({ ok: false, error: saverId + ' has no settings' });
+  var staged = stagedScreensaver() === saverId;
+  var wrong = saversettings.save(saver, staged ? screensaverChoice(saver) : saver.choices.def, values);
+  if (wrong) return cb({ ok: false, error: wrong });
+  if (staged) {
+    restageScreensaver();
+    restartScreensaverApp(function () {});
+  }
+  cb({ ok: true });
+}
+
 function screensaverList() {
   var cur = screensaverMode();
   var staged = isRandomEnabled() ? stagedScreensaver() : undefined;
@@ -1574,6 +1612,8 @@ function screensaverList() {
       choice: e.choices ? (e.id === cur ? screensaverChoice(e) : e.choices.def) : undefined,
       // What the dropdown is called, where the screen saver names it.
       choicesLabel: e.choices ? e.choices.label : undefined,
+      // What its saver.json lets the owner set, with the values in use.
+      settings: e.settings ? saversettings.describe(e, e.id === cur ? screensaverChoice(e) : e.choices.def) : undefined,
       // Optional value color selection for savers declaring "color" in uses.
       color: hasColor ? screensaverColor(e) : undefined,
       colors: hasColor ? screensaverColorOptions() : undefined,
@@ -1959,7 +1999,8 @@ function fillSaverQml(e, qml, level, choice, effEnts, entityList) {
   }
   if (e.choices) {
     var value = e.choices.options.filter(function (o) { return o.id === choice; })[0].value;
-    qml = qml.replace(/__TVWEB_CHOICE__/g, value);
+    var filled = saversettings.choiceValue(e, choice, value);
+    qml = qml.replace(/__TVWEB_CHOICE__/g, function () { return filled; });
   }
   // The hour cycle the clock screen savers draw: the TV's own (lib/clock).
   qml = qml.replace(/__TVWEB_CLOCK12__/g, hour12Fn() ? 'true' : 'false');
@@ -2849,6 +2890,7 @@ module.exports = {
   setScreensaver: setScreensaver,
   setSaverEntities: setSaverEntities,
   setSaverColor: setSaverColor,
+  setSaverSettings: setSaverSettings,
   screensaverColor: function () {
     var mode = screensaverMode();
     if (mode === 'random') mode = stagedScreensaver();
