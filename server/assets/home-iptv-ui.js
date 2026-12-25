@@ -82,7 +82,6 @@
       '      <div id="bdHead"><span id="bdNum"></span><span id="bdName">&mdash;</span></div>' +
       '      <div id="bdLine"><span id="bdNow"></span><span id="bdTime"></span></div>' +
       '      <div class="bar"><i id="bdBar"></i></div>' +
-      '      <div id="bdDesc"></div>' +
       '      <div id="bdNext"></div>' +
       '      <div id="bdFmt"></div>' +
       '    </div>' +
@@ -525,8 +524,6 @@
       // catchup: a programme from the archive, { prog, target, timer, tick, resume, presses }; target: where left and right are heading,
       // in seconds; resume: where it stopped; presses: left and right in a row.
       catchup: null,
-      // details: the programme the band tells more of (openDetails), { id, list, at, loading }.
-      details: null,
       // prevId: the channel watched before this one, for Red; lastId: the one last full screen, kept over closes.
       prevId: '', lastId: '',
       // pickGroup: the channel list showing its groups, gcol the one in focus.
@@ -562,7 +559,7 @@
       });
       return out;
     }
-    var BAND_MS = 5000, BAND_IDLE_MS = 30000, LIST_IDLE_MS = 30000, DETAILS_IDLE_MS = 60000, DIGIT_MS = 2000, ZAP_DWELL_MS = 600, EXPAND_MS = 280;
+    var BAND_MS = 5000, BAND_IDLE_MS = 30000, LIST_IDLE_MS = 30000, DIGIT_MS = 2000, ZAP_DWELL_MS = 600, EXPAND_MS = 280;
     var ZAP_RELEASE_MS = 180;
     var zapTimer = null, zapKey = null, zapAt = 0;
 
@@ -1344,7 +1341,6 @@
 
     function showBand(stay) {
       if (player.list) return;
-      player.details = null;
       renderBand();
       $('player').className = 'band';
       clearTimeout(player.bandTimer);
@@ -1354,69 +1350,11 @@
       }, idle ? BAND_IDLE_MS : BAND_MS);
     }
 
-    function bandUp() { return /\bband\b/.test($('player').className); }
-    function hideBand() {
-      clearTimeout(player.bandTimer);
-      $('player').className = '';
-    }
-
-    /*
-     * The band grown to tell of a programme, as LG's Live TV does: OK or a
-     * click on the band, or Info again. Left and right go through the
-     * channel's programmes from the one on now. Now and next come without
-     * descriptions, so they are read here.
-     */
-    function detailsUp() { return !!player.details && /\bdetails\b/.test($('player').className); }
-    function canDetail() {
-      var it = playerChannel();
-      return !!it && !player.catchup && !player.failed && !!(tvNow(it.id) || tvNext(it.id));
-    }
-    function openDetails() {
-      var it = playerChannel(), from = it.epg || it, now = Date.now(), days = [], got = [];
-      var details = player.details = { id: it.id, list: tvShows(it.id).filter(function (p) { return !!p && p.end > now; }), at: 0, loading: 0 };
-      (from.tuner ? [now, now + GUIDE_LOOKBACK_MS] : [now - GUIDE_LOOKBACK_MS, now, now + GUIDE_LOOKBACK_MS]).forEach(function (ms) {
-        var day = from.tuner ? tunerBlock(ms) : utcDay(ms);
-        if (days.indexOf(day) === -1) days.push(day);
-      });
-      details.loading = days.length;
-      $('player').className = 'band details';
-      detailsIdle();
-      days.forEach(function (day) {
-        getJson('/api/iptv/schedule?pl=' + encodeURIComponent(from.pl) + '&key=' + encodeURIComponent(from.key) + '&day=' + day, function (r) {
-          (Object.prototype.toString.call(r) === '[object Array]' ? r : []).forEach(function (p) {
-            if (p[1] > now && !got.some(function (g) { return g.start === p[0]; })) got.push({ start: p[0], end: p[1], title: String(p[2] || ''), desc: String(p[3] || '') });
-          });
-          if (--details.loading || player.details !== details) return;
-          if (got.length) {
-            // The one shown stays, wherever the full list has it.
-            var shown = details.list[details.at], at = 0;
-            details.list = got.sort(function (a, b) { return a.start - b.start; });
-            details.list.forEach(function (p, i) { if (shown && p.start <= shown.start) at = i; });
-            details.at = at;
-          }
-          if (detailsUp()) renderBand();
-        });
-      });
-      renderBand();
-    }
-    function detailsIdle() {
-      clearTimeout(player.bandTimer);
-      player.bandTimer = setTimeout(function () { if (player.open && detailsUp()) hideBand(); }, DETAILS_IDLE_MS);
-    }
-    function stepDetails(by) {
-      var d = player.details, to = Math.max(0, Math.min(d.list.length - 1, d.at + by));
-      detailsIdle();
-      if (to === d.at) return;
-      d.at = to;
-      navTick();
-      renderBand();
-    }
-
-    // OK and Info: the band, then its programme's details, then neither.
-    function stepBand() {
-      if (!bandUp()) return showBand(true);
-      if (detailsUp() || !canDetail()) return hideBand();
-      openDetails();
+    function toggleBand() {
+      if (/\bband\b/.test($('player').className)) {
+        clearTimeout(player.bandTimer);
+        $('player').className = '';
+      } else showBand(true);
     }
 
     // Picons draw their logo anywhere on a transparent canvas (a 220x132 one at its left, a 400x170 one
@@ -1497,33 +1435,24 @@
       if (!it) return;
       if (player.catchup) return renderCatchupBand(it);
       readOwn(it);
-      var now = tvNow(it.id), next = tvNext(it.id), details = detailsUp() && player.details.id === it.id ? player.details : null;
-      if (details && details.list[details.at]) {
-        now = details.list[details.at];
-        next = details.list[details.at + 1];
-      }
-      var onNow = !!now && now.start <= Date.now() && now.end > Date.now();
+      var now = tvNow(it.id), next = tvNext(it.id);
       bandChannel(it, !!now);
       bandText('bdNow', now ? now.title : (radioNowLine() || it.group || ''));
-      bandText('bdDesc', !details || !now ? '' : now.desc || (details.loading ? '' : t('home.tv.noDetails', 'No description for this programme')));
       bandText('bdTime', now ? hm(new Date(now.start)) + '\u2013' + hm(new Date(now.end)) : '');
       bandHtml('bdNext', next ? '<span class="nx"><b>' + esc(t('home.tv.next', 'Next')) + '</b>' + esc(next.title) + '</span><span class="at">' + esc(hm(new Date(next.start))) + '</span>' : '');
-      $('bdBar').style.width = onNow ? Math.round(pctOf(now) * 10) / 10 + '%' : '0';
+      $('bdBar').style.width = now ? Math.round(pctOf(now) * 10) / 10 + '%' : '0';
       $('bdBar').parentNode.style.visibility = now ? '' : 'hidden';
       var fmt = formatText();
       if (it.tags && it.tags.length && !fmt.length) fmt = it.tags;
       // What is playing first, then the keys.
-      var line = [];
+      var details = [];
       if (player.idx + 1) {
         var scope = scopeItems();
-        line.push(t('home.tv.position', '{n} of {total}', { n: indexIn(scope, it.id) + 1, total: scope.length }));
+        details.push(t('home.tv.position', '{n} of {total}', { n: indexIn(scope, it.id) + 1, total: scope.length }));
       }
-      if (fmt.length) line.push(fmt.join('\u2002\u2002'));
-      if (streaming(it) && tsText()) line.push(tsText());
-      if (details) line.push(t('home.tv.detailsKeys', 'Left and right: Other programmes'));
-      // In a recording OK opens the channel list.
-      else if (canDetail() && !tsCanSeek()) line.push(t('home.tv.keyDetails', 'OK: Details'));
-      bandHtml('bdFmt', spans(line.concat(keyHints(it))));
+      if (fmt.length) details.push(fmt.join('\u2002\u2002'));
+      if (streaming(it) && tsText()) details.push(tsText());
+      bandHtml('bdFmt', spans(details.concat(keyHints(it))));
     }
 
     // Minutes and seconds, or hours too, for how long a pause can last and how far behind live.
@@ -1947,7 +1876,7 @@
         if (player.list && !player.pick && !player.pickGroup && player.fromGroups) { player.pickGroup = true; player.gcol = player.group; listIdle(); return renderList(); }
         if (player.list) return leavePick();
         // Back closes the band as it closes the list, and leaves for Home only with neither open.
-        if (bandUp()) return hideBand();
+        if (/\bband\b/.test($('player').className)) return toggleBand();
         if (tsBehindLive()) return askLive();
         if (player.catchup && player.catchup.prog.over) return backToLive();
         if (!player.catchup && backPrevious() && hasPrevious()) return previousChannel();
@@ -1964,11 +1893,7 @@
       }
       if (k === KEY.chUp) return zapStep(1, k);
       if (k === KEY.chDown) return zapStep(-1, k);
-      if (k === KEY.info) {
-        if (player.list) return;
-        // Pressed again with nothing to tell, it keeps the band up.
-        return bandUp() && !canDetail() ? showBand(true) : stepBand();
-      }
+      if (k === KEY.info) return showBand(true);
       // Pause on the remote is play too, on a remote with one button for both.
       if (k === KEY.pause) return tvStream.paused ? tsPlay() : tsPause();
       if (k === KEY.play) return tsPlay();
@@ -2023,13 +1948,11 @@
         if (player.group + '|' + player.lcol !== listAt) navTick();
         return renderList();
       }
-      if (detailsUp() && (k === KEY.left || k === KEY.right)) return stepDetails(k === KEY.left ? -1 : 1);
       if (k === KEY.ok) {
         if (player.failed) { showBand(); return startPlayerStream(); }
-        if (detailsUp()) return hideBand();
-        // OK shows the band, its details and then the picture alone. A recording keeps Left and Right for seeking, so its list is on OK.
+        // OK shows and hides the band. A recording keeps Left and Right for seeking, so its list is on OK.
         if (tsCanSeek()) return openList();
-        return stepBand();
+        return toggleBand();
       }
       // Up and down change channel, as channel up and down do.
       if (k === KEY.up) return zapStep(1, k);
@@ -2531,11 +2454,6 @@
       // With the list open, a click off its rows is OK on the focused channel: the remote's OK arrives as a click wherever the pointer rests, after the wheel moved the focus.
       if (player.list) return playerKey(KEY.ok);
       if (player.failed) return startPlayerStream();
-      if (bandUp() && !player.askLive && !player.catchup) {
-        // On the band its details, also in a recording, where OK is the channel list; off it the band goes.
-        if (!within(target, 'band')) { if (detailsUp() || !tsCanSeek()) return hideBand(); }
-        else if (canDetail()) return stepBand();
-      }
       playerKey(KEY.ok);
     }
 

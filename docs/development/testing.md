@@ -27,7 +27,7 @@ a redacted diagnostics download when the memory sample fails.
 
 The Home IPTV browser check delays the player script with channels in the lineup and none pinned. The rows must accept navigation while the script is pending. Pressing OK on the guide tile must open the guide once the channel list arrives. Moving away cancels that request, and an early search must include matching channels once they arrive.
 
-The IPTV browser check opens the playback banner twice and checks that the same logo image stays loaded. Switching to a channel without artwork or listings must clear the logo and progress bar. It also opens the programme's details with OK and with a click on the banner, and closes them with a click outside it. `test-home-iptv-lineup.js` covers going through the programmes with Left and Right, a channel change closing the details and a late answer for the channel left.
+The IPTV browser check opens the playback banner twice and checks that the same logo image stays loaded. Switching to a channel without artwork or listings must clear the logo and progress bar.
 
 `test-home-iptv-lineup.js` checks that losing focus or detecting a held number key cancels channel entry. Simulated digit timers cover both a blur event and a focus check at expiry, as well as short presses and repeated digits with or without keyup. It also checks that the Magic Remote's wheel changes channel and starts only the one it stops on, moves the focus in the channel list, and leaves the question about losing the recording open. The dashboard check `visitPlayerWheel` covers the wheel's stream opening and closing with the player while the pointer is on, and a notch from both sources counting once.
 
