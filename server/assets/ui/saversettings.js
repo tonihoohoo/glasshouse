@@ -9,14 +9,18 @@ let ssSetSaver = '';
 let ssSetValues = {};
 let ssSetTimer = 0;
 let ssSetBusy = false;
+let ssSetPage = null;
 
 function renderSsSettings(active, locked) {
   const settings = active && active.settings;
   q('ss-set-row').hidden = !settings;
-  if (!settings) return;
+  if (!settings) { renderSsSettingsPreview({}); return; }
+  renderSsSettingsPreview(active);
   // A change on its way would be drawn over with the value before it.
   if (ssSetTimer || ssSetBusy) return;
   ssSetSaver = active.id;
+  ssSetPage = active.previewPage ? { ...active.previewPage, value: settings.value } : null;
+  ssSettingsPreviewSend({});
   q('ss-set-reset').hidden = !settings.changed;
   q('ss-set-reset').disabled = locked;
   const key = JSON.stringify([active.id, locked, settings.groups]);
@@ -29,6 +33,45 @@ function renderSsSettings(active, locked) {
       ${g.items.map(s => ssSettingHtml(s, locked)).join('')}
     </div>`).join('');
   if (focused && q(focused)) q(focused).focus();
+}
+
+/*
+ * The screen saver's own page, drawing it with the settings as they are being
+ * changed. It is the saver's code, so it runs in a frame with an origin of its
+ * own, and is only ever told what the QML is given, the TV's language and
+ * clock. It asks for them once it is ready.
+ */
+function renderSsSettingsPreview(active) {
+  const box = q('ss-set-preview'), page = active.previewPage;
+  box.hidden = !page;
+  q('ss-set-body').classList.toggle('has-preview', !!page);
+  const src = page ? page.url : '';
+  if ((box.dataset.src || '') === src) return;
+  box.dataset.src = src;
+  box.innerHTML = src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" title="${esc(active.label)}" tabindex="-1"></iframe>` : '';
+}
+
+// Changes follow the value as lib/saversettings.js puts them: the last counts.
+function ssSettingsAppend(value, changes) {
+  return [value].concat(Object.entries(changes).map(([id, v]) =>
+    id + '=' + (typeof v === 'boolean' ? (v ? '1' : '0') : v))).filter(Boolean).join('&');
+}
+
+function ssSettingsPreviewSend(extra) {
+  const frame = q('ss-set-preview').querySelector('iframe');
+  if (!frame || !ssSetPage) return;
+  const choice = ssSettingsAppend(ssSetPage.value, { ...ssSetValues, ...extra });
+  // Its origin is its own, so there is none to name.
+  frame.contentWindow.postMessage({ choice, locale: ssSetPage.locale, clock12: ssSetPage.clock12 }, '*');
+}
+
+window.addEventListener('message', e => {
+  const frame = q('ss-set-preview').querySelector('iframe');
+  if (frame && e.source === frame.contentWindow && e.data === 'ready') ssSettingsPreviewSend({});
+});
+
+function ssSettingValue(el) {
+  return el.type === 'range' ? Number(el.value) : el.type === 'color' ? el.value.slice(1).toLowerCase() : el.value;
 }
 
 function ssSettingHtml(s, locked) {
@@ -53,6 +96,7 @@ function ssSettingHtml(s, locked) {
 // Sent once the changes stop, so a slider moved by its keys is saved once.
 function ssSettingChanged(id, value) {
   ssSetValues[id] = value;
+  ssSettingsPreviewSend({});
   clearTimeout(ssSetTimer);
   ssSetTimer = setTimeout(ssSettingsSend, SS_SET_WAIT_MS);
 }
@@ -63,6 +107,8 @@ async function ssSettingsSend() {
   if (ssSetBusy) return;
   const values = ssSetValues;
   ssSetValues = {};
+  // The preview keeps them until the server's answer has them.
+  if (ssSetPage) ssSetPage.value = ssSettingsAppend(ssSetPage.value, values);
   ssSetBusy = true;
   await sendCommand('screensaverSettings', { saver: ssSetSaver, values });
   ssSetBusy = false;
@@ -92,12 +138,14 @@ async function ssSettingsReset() {
 function initSsSettings() {
   const box = q('ss-set-groups');
   box.addEventListener('input', e => {
-    if (e.target.type === 'range') q(e.target.id + '-num').textContent = e.target.value + e.target.dataset.unit;
+    const el = e.target;
+    if (el.type === 'range') q(el.id + '-num').textContent = el.value + el.dataset.unit;
+    if (el.dataset.ssSet) ssSettingsPreviewSend({ [el.dataset.ssSet]: ssSettingValue(el) });
   });
   box.addEventListener('change', e => {
     const el = e.target, id = el.dataset.ssSet;
     if (!id) return;
-    ssSettingChanged(id, el.type === 'range' ? Number(el.value) : el.type === 'color' ? el.value.slice(1).toLowerCase() : el.value);
+    ssSettingChanged(id, ssSettingValue(el));
   });
   box.addEventListener('click', e => {
     const btn = e.target.closest('button[data-ss-set]');

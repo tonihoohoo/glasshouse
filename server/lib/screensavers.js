@@ -333,6 +333,8 @@ function readSaver(root, name) {
     bytes += files[j].size;
     if (files[j].rel === e.main) hasMain = true;
   }
+  if (typeof m.previewPage === 'string' && PREVIEW_PAGE.test(m.previewPage) &&
+      files.some(function (f) { return f.rel === m.previewPage; })) e.previewPage = m.previewPage;
   if (!hasMain) return problem(msg('srv.saver.noMain', '{main} is missing from its folder.', { main: e.main }));
   if (e.uses.indexOf('videos') !== -1 && !homeWallpapers.videoSources().urls.length) {
     return problem(msg('srv.saver.videoSources', 'Add video URLs in Home background settings before choosing this screen saver.'));
@@ -771,6 +773,28 @@ function validateFolder(dir, name) {
 // The screen savers, LG's first, each { id, label, description, builtin, ... }.
 // Reads the folders again, so one just added on the TV is there.
 function catalog() { return scanSavers().list; }
+
+/*
+ * The page an added screen saver draws itself with beside its settings, named
+ * in saver.json's previewPage, and the files that page loads. It is somebody
+ * else's code in the owner's browser, so routes.js serves it sandboxed, and
+ * only these kinds of file, never the QML or anything outside the folder.
+ */
+var PREVIEW_PAGE = /^[\w-][\w.-]*\.html$/;
+var PREVIEW_PAGE_FILE = /^(?:[\w-][\w.-]*\/)*[\w-][\w.-]*\.(?:html|js|css|png|jpg|jpeg|webp|svg|ttf|woff2)$/;
+
+function previewPage(e) {
+  if (!e.settings || !e.previewPage) return undefined;
+  return { url: '/saver-preview/' + e.id + '/' + e.previewPage, locale: qtLocaleFn(), clock12: !!hour12Fn() };
+}
+
+// The file on disk for a preview page's request, or null.
+function previewPageFile(id, rel) {
+  var e = saverById(id);
+  if (!e || e.problem || !e.previewPage || !PREVIEW_PAGE_FILE.test(rel)) return null;
+  // saverFiles leaves links out, so a folder cannot reach outside itself.
+  return saverFiles(e.dir).some(function (f) { return f.rel === rel; }) ? path.join(e.dir, rel) : null;
+}
 
 var BUILTIN_PREVIEW_DIR = path.join(__dirname, '..', 'assets', 'screensaver-previews');
 // Built-in previews are WebP: the web dashboard shows them, never the TV's QML.
@@ -1615,6 +1639,7 @@ function screensaverList() {
       choicesLabel: e.choices ? e.choices.label : undefined,
       // What its saver.json lets the owner set, with the values in use.
       settings: e.settings ? saversettings.describe(e, e.id === cur ? screensaverChoice(e) : e.choices.def) : undefined,
+      previewPage: previewPage(e),
       // Optional value color selection for savers declaring "color" in uses.
       color: hasColor ? screensaverColor(e) : undefined,
       colors: hasColor ? screensaverColorOptions() : undefined,
@@ -2877,6 +2902,7 @@ module.exports = {
   screensaverMode: screensaverMode,
   screensaverList: screensaverList,
   previewFile: previewFile,
+  previewPageFile: previewPageFile,
   preview: preview,
   closePreview: closePreview,
   clearOldPreviews: clearOldPreviews,

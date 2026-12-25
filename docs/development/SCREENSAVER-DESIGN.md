@@ -216,6 +216,7 @@ files and 5 MB.
 | `runtime` | no | `qml` (the default) or `web`. A web saver runs `web/index.html` in the system screen saver app's Web runtime and can use browser media playback. Switching runtimes closes the running saver first; after installing a runtime change, re-select that saver in settings. |
 | `choices` | no | `{"default": "a", "options": [{"id": "a", "name": "A", "value": "x=1"}]}`: options the dashboard offers as a dropdown, the picked one's `value` (letters, digits and `. = & - _`) put in for `__TVWEB_CHOICE__`. An option's `group` puts it under a heading. `label` names the dropdown, `Animation` otherwise. Clock's is an example: `"true"` or `"false"` for a `bool`. Needs `choice` in `uses`. |
 | `settings` | no | A list of settings the owner can change one by one, shown under the screen saver on the **Screensaver** tab. Needs `choices`. See [Settings of its own](#settings-of-its-own). |
+| `previewPage` | no | An `.html` file in the folder that shows the screen saver beside its `settings`. See [A preview that follows them](#a-preview-that-follows-them). |
 | `entities` | no | `{"daylight": "sensor.outdoor_daylight"}`: fixed Home Assistant entity slots (`sensor_1`, etc.) whose defaults can be overridden (with optional custom `label`) on the **Screensaver** tab. A blank id (`""`) leaves the slot for the owner to fill in; until then its placeholder is put in as an empty string. Each filled one is put in for `__TVWEB_HA_<name>__` as this server's local entity URL, carrying the dashboard's token. Up to 24. Needs `ha` or `ha-all` in `uses`. |
 | `entityList` | no | `{"min": 2, "max": 100}`: an ordered, user-managed list of Home Assistant entities (1 to 100 items, with optional per-item `label`) configured on the **Screensaver** tab and injected into `__TVWEB_HA_LIST__` as a JSON array of `{ entity, label, url }`. Needs `ha-list` in `uses`. Starting the saver is refused when fewer than `min` entities are configured. |
 | `author`, `license`, `homepage` | no | Shown under an added one. Glasshouse's own are MIT. |
@@ -285,6 +286,25 @@ Component.onCompleted: {
 
 Limits are the place to protect the panel: a clock's drift speed has a `min`
 above 0, and no Off.
+
+#### A preview that follows them
+
+`"previewPage": "preview.html"` names a page in the folder that draws the
+screen saver beside its settings, as they are changed. The page listens for
+messages and then says it is ready:
+
+```js
+window.addEventListener("message", function (e) {
+    draw(e.data);   // { choice: "dial=steel&seconds=0", locale: "fi_FI", clock12: false }
+});
+parent.postMessage("ready", "*");
+```
+
+`choice` is what `__TVWEB_CHOICE__` would be, sent many times a second while a
+slider moves. The frame is 16:9 and as small as 300 pixels wide. The page runs
+in a sandbox: it loads scripts, styles, pictures and fonts from its own folder,
+and connects to nothing else, so it draws made-up readings. A `preview.jpg`,
+`.png` or `.webp` in the folder is the still picture in the gallery.
 
 Changes are kept for each option in
 `/var/lib/tvweb/screensaver-settings.json` until undone on the tab. One the

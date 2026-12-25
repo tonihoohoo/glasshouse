@@ -214,6 +214,12 @@ def check_folder(d, own):
             for i, option in enumerate(options):
                 if isinstance(option, dict):
                     check_text('choices.options[%d].name' % i, option.get('name'))
+    page = m.get('previewPage')
+    if page is not None:
+        if not isinstance(page, str) or not re.match(r'^[A-Za-z0-9_-][A-Za-z0-9_.-]*\.html\Z', page) or not (d / page).is_file():
+            bad.append('saver.json: previewPage must name an .html file in the folder')
+        elif 'settings' not in m:
+            bad.append('saver.json: previewPage is shown beside settings, and there are none')
     if 'settings' in m:
         bad += check_settings(m, check_text)
     for field in ('name', 'description'):

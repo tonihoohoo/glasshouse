@@ -119,6 +119,11 @@ function optionStart(e, choice) {
   return (o && o.start) || {};
 }
 
+function optionValue(e, choice) {
+  var o = e.choices.options.filter(function (x) { return x.id === choice; })[0];
+  return o ? o.value : '';
+}
+
 function startValue(e, choice, s) {
   var start = optionStart(e, choice);
   return has(start, s.id) ? start[s.id] : s.def;
@@ -155,7 +160,8 @@ function choiceValue(e, choice, value) {
   })).filter(Boolean).join('&');
 }
 
-// For the dashboard: the settings with their values, under their headings.
+// For the dashboard: the settings with their values, under their headings, and
+// what the QML is given, for the saver's own preview page.
 function describe(e, choice) {
   var own = changed(e, choice), groups = [];
   e.settings.forEach(function (s) {
@@ -167,7 +173,7 @@ function describe(e, choice) {
       value: has(own, s.id) ? own[s.id] : startValue(e, choice, s)
     });
   });
-  return { groups: groups, changed: Object.keys(own).length > 0 };
+  return { groups: groups, changed: Object.keys(own).length > 0, value: choiceValue(e, choice, optionValue(e, choice)) };
 }
 
 /*

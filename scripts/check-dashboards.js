@@ -8981,7 +8981,8 @@ async function checkConnectionLanguage(browser, base, problems, lang) {
 /*
  * A screen saver's own settings: each kind of control sends its value, changes
  * made together go in one save, a refused one goes back to what it was, and
- * Undo all changes is offered only while something is changed.
+ * Undo all changes is offered only while something is changed. The saver's
+ * preview page is told of a change as it is made, and cannot reach the server.
  */
 async function visitSaverSettings(browser, base, problems) {
   const page = await browser.newPage();
@@ -8995,7 +8996,10 @@ async function visitSaverSettings(browser, base, problems) {
       const data = await (await route.fetch()).json();
       Object.assign(data, { writable: true, held: false, current: 'clock' });
       data.modes.forEach(m => { m.active = m.id === 'clock'; });
-      data.modes.find(m => m.id === 'clock').settings = {
+      const clock = data.modes.find(m => m.id === 'clock');
+      clock.previewPage = { url: '/saver-preview/clock/preview.html', locale: 'fi_FI', clock12: false };
+      clock.settings = {
+        value: 'dial=gold',
         changed: JSON.stringify(now) !== JSON.stringify(own),
         groups: [{ label: 'Colors', items: [
           { id: 'metal', type: 'list', label: 'Metal', value: now.metal, options: [{ value: 'gold', label: 'Gold' }, { value: 'steel', label: 'Steel' }] },
@@ -9013,8 +9017,20 @@ async function visitSaverSettings(browser, base, problems) {
       if (!refused) now = value.values ? { ...now, ...value.values } : { ...own };
       await route.fulfill({ json: refused ? { ok: false, error: 'refused' } : { ok: true } });
     });
+    await page.route('**/saver-preview/clock/preview.html', route => route.fulfill({ contentType: 'text/html',
+      body: `<p id="got"></p><p id="reach"></p><script>
+        addEventListener('message', e => { got.textContent = e.data.choice; });
+        try { reach.textContent = parent.document.title; } catch (e) { reach.textContent = 'refused'; }
+        parent.postMessage('ready', '*');</script>` }));
     await page.goto(base + '/?tab=screensaver');
     await page.locator('#ss-set-row:not([hidden])').waitFor();
+    const preview = page.frameLocator('#ss-set-preview iframe');
+    const previewSays = text => preview.locator('#got').getByText(text, { exact: true }).waitFor({ timeout: 4000 })
+      .catch(async () => fail('the preview was told ' + await preview.locator('#got').textContent() + ', not ' + text));
+    await previewSays('dial=gold');
+    if (await preview.locator('#reach').textContent() !== 'refused') fail('the preview can reach the dashboard');
+    await page.locator('#ss-set-size').evaluate(el => { el.value = 60; el.dispatchEvent(new Event('input', { bubbles: true })); el.value = 85; });
+    await previewSays('dial=gold&size=60');
     if (await page.locator('#ss-set-reset').isVisible()) fail('undo is offered with nothing changed');
     await page.locator('#ss-set-metal').selectOption('steel');
     await page.locator('#ss-set-seconds').click();

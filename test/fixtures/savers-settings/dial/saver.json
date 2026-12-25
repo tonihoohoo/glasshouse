@@ -5,6 +5,7 @@
   "description": "A screen saver with settings of its own, to test with.",
   "license": "MIT",
   "uses": ["choice"],
+  "previewPage": "preview.html",
   "choices": {
     "default": "gold",
     "options": [
