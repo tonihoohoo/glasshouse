@@ -3535,8 +3535,9 @@ button.set-item:where(:enabled):hover{color:var(--w100)}
 .ss-art-now-btns{grid-column:1/-1;display:flex;gap:8px}
 .ss-art-now-btns .pill{flex:1;min-width:0}
 .ss-set-head{font:600 var(--h-row) 'Manrope',sans-serif;color:var(--w100)}
-#ss-set-groups{gap:24px}
-#ss-set-groups .ss-video-col{gap:14px}
+/* Columns rather than a grid: groups differ in length, and a short one goes under another. */
+#ss-set-groups{display:block;columns:3 210px;column-gap:24px}
+#ss-set-groups .ss-video-col{gap:14px;break-inside:avoid;padding-bottom:22px}
 .ss-set .ss-level-lbl{margin-bottom:6px}
 .ss-set .lgs-range input{flex:1;width:auto;min-width:0}
 .ss-set-switch{display:flex;align-items:center;justify-content:space-between;gap:12px}

@@ -95,6 +95,14 @@ pick('steel', function () {
   assert.strictEqual(picked(), 'dial=steel');
   console.log('  ✓ the option picked gives the starting values, and its value goes in as it is');
 
+  // The page's language reaches the names and the headings.
+  var say = require('../server/lib/say');
+  say.init(path.join(__dirname, '..', 'server', 'assets', 'i18n'));
+  var fi = JSON.parse(say.translateBody(JSON.stringify(dial().settings), 'fi'));
+  assert.strictEqual(fi.groups[0].label, 'Värit');
+  assert.strictEqual(fi.groups[0].items[0].options[1].label, 'Teräs');
+  assert.strictEqual(fi.groups[1].items[0].label, 'Koko');
+
   // 3. What is changed follows the option's value, and going back drops it.
   assert.strictEqual(set({ size: 92, seconds: true, metal: 'gold' }).ok, true);
   assert.strictEqual(picked(), 'dial=steel&metal=gold&size=90&seconds=1');
