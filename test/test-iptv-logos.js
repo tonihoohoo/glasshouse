@@ -126,13 +126,13 @@ test('a picture that does not come is asked for again an hour later, the others 
   logos.load(true);
   bad = {};
   refused = 'nordic/finland/tv5-fi.png';
-  run(['TV5 HD', 'TV4 HD', 'TV7 HD'], function () {
+  run(['TV5 HD', 'France 24', 'TV7 HD'], function () {
     assert.equal(logos.status().error, 'refused');
-    assert.ok(logos.find('TV4 HD'));
+    assert.ok(logos.find('France 24'));
     refused = '';
     clock += 3600000;
     files = [];
-    run(['TV5 HD', 'TV4 HD', 'TV7 HD'], function () {
+    run(['TV5 HD', 'France 24', 'TV7 HD'], function () {
       assert.deepEqual(files, ['nordic/finland/tv5-fi.png']);
       assert.ok(logos.find('TV5 HD'));
       lists = [];
