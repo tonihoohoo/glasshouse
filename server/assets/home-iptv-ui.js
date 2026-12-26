@@ -104,15 +104,15 @@
      * provider, which may allow only one.
      */
     var tvGuide = {}, tvGuideTimer = null, tvGuideRead = false;
-    // logo5: judged again since a white one is told apart, for the lists' white row in focus.
-    var LOGO_KEY = 'glasshouse.iptv.logo5.';
-    // What logo4 kept, copies of pictures among it.
+    // logo10: judged again since the copies are sharper.
+    var LOGO_KEY = 'glasshouse.iptv.logo10.';
+    // What earlier ones kept, copies of pictures among it.
     function dropLogos(prefix) {
       try {
         Object.keys(window.localStorage).forEach(function (k) { if (k.indexOf(prefix) === 0) window.localStorage.removeItem(k); });
       } catch (e) {}
     }
-    dropLogos('glasshouse.iptv.logo4.');
+    [4, 5, 6, 7, 8, 9].forEach(function (n) { dropLogos('glasshouse.iptv.logo' + n + '.'); });
 
     /*
      * A channel's logo as type. Its look is decided once, from its pixels, and
