@@ -1,171 +1,171 @@
 #EXTM3U
-#EXTINF:-1 radio="true" group-title="Yle",Yle Radio 1
+#EXTINF:-1 radio="true" tvg-id="yle-radio-1.fi" group-title="Yle",Yle Radio 1
 https://yleradiolive5.akamaized.net/hls/live/20000869/yleradio1/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle",Yle Radio Suomi
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi.fi" group-title="Yle",Yle Radio Suomi
 https://yleradiolive5.akamaized.net/hls/live/20000871/ylers/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle",YleX
+#EXTINF:-1 radio="true" tvg-id="ylex.fi" group-title="Yle",YleX
 https://yleradiolive5.akamaized.net/hls/live/20000870/ylex/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle",Yle Klassinen
+#EXTINF:-1 radio="true" tvg-id="yle-klassinen.fi" group-title="Yle",Yle Klassinen
 https://yleradiolive5.akamaized.net/hls/live/20000872/yleklassinen/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle",Yle Vega
+#EXTINF:-1 radio="true" tvg-id="yle-vega.fi" group-title="Yle",Yle Vega
 https://yleradiolive5.akamaized.net/hls/live/20000878/ylevega/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle",Yle X3M
+#EXTINF:-1 radio="true" tvg-id="yle-x3m.fi" group-title="Yle",Yle X3M
 https://yleradiolive5.akamaized.net/hls/live/20000877/ylex3m/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle",Yle Sámi Radio
+#EXTINF:-1 radio="true" tvg-id="yle-sami-radio.fi" group-title="Yle",Yle Sámi Radio
 https://yleradiolive5.akamaized.net/hls/live/20000899/ylesami/256/variant.m3u8
-#EXTINF:-1 radio="true" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/Suomipop_2560x2560.jpg?itok=PbwAfqXn" group-title="Kaupalliset",Radio Suomipop
+#EXTINF:-1 radio="true" tvg-id="radio-suomipop.fi" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/Suomipop_2560x2560.jpg?itok=PbwAfqXn" group-title="Kaupalliset",Radio Suomipop
 https://aud-stream-suomipop.nm-elemental.nelonenmedia.fi/playlist.m3u8
-#EXTINF:-1 radio="true" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/RadioRock_2560x2560.jpg?itok=-t2L8AEt" group-title="Kaupalliset",Radio Rock
+#EXTINF:-1 radio="true" tvg-id="radio-rock.fi" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/RadioRock_2560x2560.jpg?itok=-t2L8AEt" group-title="Kaupalliset",Radio Rock
 https://aud-stream-radiorock.nm-elemental.nelonenmedia.fi/playlist.m3u8
-#EXTINF:-1 radio="true" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/AitoIskelma_2560x2560.jpg?itok=hieHKR3-" group-title="Kaupalliset",Aito Iskelmä
+#EXTINF:-1 radio="true" tvg-id="aito-iskelma.fi" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/AitoIskelma_2560x2560.jpg?itok=hieHKR3-" group-title="Kaupalliset",Aito Iskelmä
 https://aud-stream-aitoiskelma.nm-elemental.nelonenmedia.fi/playlist.m3u8
-#EXTINF:-1 radio="true" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/Groove_2560x2560.jpg?itok=e9AhcEY0" group-title="Kaupalliset",Groove FM
+#EXTINF:-1 radio="true" tvg-id="groove-fm.fi" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/Groove_2560x2560.jpg?itok=e9AhcEY0" group-title="Kaupalliset",Groove FM
 https://aud-stream-groove.nm-elemental.nelonenmedia.fi/playlist.m3u8
-#EXTINF:-1 radio="true" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/Loop_2560x2560.jpg?itok=4Nosr7tW" group-title="Kaupalliset",Loop
+#EXTINF:-1 radio="true" tvg-id="loop.fi" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/Loop_2560x2560.jpg?itok=4Nosr7tW" group-title="Kaupalliset",Loop
 https://aud-stream-loop.nm-elemental.nelonenmedia.fi/playlist.m3u8
-#EXTINF:-1 radio="true" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/HitMix_2560x2560.jpg?itok=0vJyAWi8" group-title="Kaupalliset",HitMix
+#EXTINF:-1 radio="true" tvg-id="hitmix.fi" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/HitMix_2560x2560.jpg?itok=0vJyAWi8" group-title="Kaupalliset",HitMix
 https://aud-stream-hitmix.nm-elemental.nelonenmedia.fi/playlist.m3u8
-#EXTINF:-1 radio="true" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/ClassicHits_2560x2560.jpg?itok=GlCBWF9m" group-title="Kaupalliset",Classic Hits
+#EXTINF:-1 radio="true" tvg-id="classic-hits.fi" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/ClassicHits_2560x2560.jpg?itok=GlCBWF9m" group-title="Kaupalliset",Classic Hits
 https://aud-stream-classichits.nm-elemental.nelonenmedia.fi/playlist.m3u8
-#EXTINF:-1 radio="true" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/EasyHits_2560x2560.jpg?itok=k1gFgGRt" group-title="Kaupalliset",Easy Hits
+#EXTINF:-1 radio="true" tvg-id="easy-hits.fi" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/EasyHits_2560x2560.jpg?itok=k1gFgGRt" group-title="Kaupalliset",Easy Hits
 https://aud-stream-easyhits.nm-elemental.nelonenmedia.fi/playlist.m3u8
-#EXTINF:-1 radio="true" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/Kantriradio_2560x2560.jpg?itok=HyCzbiaa" group-title="Kaupalliset",Kantriradio
+#EXTINF:-1 radio="true" tvg-id="kantriradio.fi" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/Kantriradio_2560x2560.jpg?itok=HyCzbiaa" group-title="Kaupalliset",Kantriradio
 https://aud-stream-kantriradio.nm-elemental.nelonenmedia.fi/playlist.m3u8
-#EXTINF:-1 radio="true" tvg-logo="https://assets.planetradio.co.uk/img/ConfigWebListenBarLogoImageUrl/254.png?ver=1509982856" group-title="Kaupalliset",Radio Nova
-https://live-bauerfi.sharp-stream.com/fi_radionova_128.mp3?direct=true
-#EXTINF:-1 radio="true" group-title="Kaupalliset",Iskelmä
-https://live-bauerfi.sharp-stream.com/fi_iskelma_128.mp3?direct=true
-#EXTINF:-1 radio="true" group-title="Kaupalliset",NRJ
-https://live-bauerfi.sharp-stream.com/fi_nrj_128.mp3?direct=true
-#EXTINF:-1 radio="true" tvg-logo="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1590490659/brand_manager/stations/snjlzqedegeewmjwz9pd.jpg" group-title="Kaupalliset",KISS
-https://live-bauerfi.sharp-stream.com/fi_kiss_128.mp3?direct=true
-#EXTINF:-1 radio="true" tvg-logo="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1600857978/brand_manager/stations/urn8bckvf691ddznsnvb.png" group-title="Kaupalliset",Basso
-https://live-bauerfi.sharp-stream.com/fi_bassoradio_128.mp3?direct=true
-#EXTINF:-1 radio="true" group-title="Kaupalliset",Radio SuomiRock
-https://live-bauerfi.sharp-stream.com/fi_suomirock_128.mp3?direct=true
-#EXTINF:-1 radio="true" tvg-logo="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1675671002/brand_manager/stations/fmt3fagoxw3unvuxm1aj.jpg" group-title="Kaupalliset",Radio City
-https://live-bauerfi.sharp-stream.com/fi_radiocity_128.mp3?direct=true
-#EXTINF:-1 radio="true" tvg-logo="https://assets.planetradio.co.uk/img/ConfigWebListenBarLogoImageUrl/335.png" group-title="Kaupalliset",Radio Nostalgia
-https://live-bauerfi.sharp-stream.com/fi_nostalgia_128.mp3?direct=true
-#EXTINF:-1 radio="true" tvg-logo="https://assets.planetradio.co.uk/img/ConfigWebListenBarLogoImageUrl/426.png" group-title="Kaupalliset",Ysäri
-https://live-bauerfi.sharp-stream.com/fi_ysari_128.mp3?direct=true
-#EXTINF:-1 radio="true" tvg-logo="https://assets.planetradio.co.uk/img/ConfigWebListenBarLogoImageUrl/427.png?ver=1577957742" group-title="Kaupalliset",Kasari
-https://live-bauerfi.sharp-stream.com/fi_kasari_128.mp3?direct=true
-#EXTINF:-1 radio="true" tvg-logo="https://assets.planetradio.co.uk/img/ConfigWebListenBarLogoImageUrl/463.png?ver=1583241345" group-title="Kaupalliset",Radio Classic
-https://live-bauerfi.sharp-stream.com/fi_classic_128.mp3?direct=true
-#EXTINF:-1 radio="true" group-title="Kaupalliset",TOP51
-https://live-bauerfi.sharp-stream.com/fi_top51_128.mp3?direct=true
-#EXTINF:-1 radio="true" group-title="Kaupalliset",Radio Pooki
-https://live-bauerfi.sharp-stream.com/fi_radiopooki_128.mp3?direct=true
-#EXTINF:-1 radio="true" group-title="Kaupalliset",SuomiRäp
-https://live-bauerfi.sharp-stream.com/fi_suomirap_128.mp3?direct=true
-#EXTINF:-1 radio="true" group-title="Kaupalliset",Tekoälyradio
-https://live-bauerfi.sharp-stream.com/fi_tekoalyradio_128.mp3?direct=true
-#EXTINF:-1 radio="true" group-title="Muut",Radio Helsinki
+#EXTINF:-1 radio="true" tvg-id="radio-nova.fi" tvg-logo="https://assets.planetradio.co.uk/img/ConfigWebListenBarLogoImageUrl/254.png?ver=1509982856" group-title="Kaupalliset",Radio Nova
+https://stream-redirect.bauermedia.fi/radionova/radionova_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="iskelma.fi" group-title="Kaupalliset",Iskelmä
+https://stream-redirect.bauermedia.fi/iskelma/iskelma_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="nrj.fi" group-title="Kaupalliset",NRJ
+https://stream-redirect.bauermedia.fi/nrj/nrj_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="kiss.fi" tvg-logo="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1590490659/brand_manager/stations/snjlzqedegeewmjwz9pd.jpg" group-title="Kaupalliset",KISS
+https://stream-redirect.bauermedia.fi/kiss/kiss_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="basso.fi" tvg-logo="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1600857978/brand_manager/stations/urn8bckvf691ddznsnvb.png" group-title="Kaupalliset",Basso
+https://stream-redirect.bauermedia.fi/basso/bassoradio_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="radio-suomirock.fi" group-title="Kaupalliset",Radio SuomiRock
+https://stream-redirect.bauermedia.fi/suomirock/suomirock_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="radio-city.fi" tvg-logo="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1675671002/brand_manager/stations/fmt3fagoxw3unvuxm1aj.jpg" group-title="Kaupalliset",Radio City
+https://stream-redirect.bauermedia.fi/radiocity/radiocity_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="radio-nostalgia.fi" tvg-logo="https://assets.planetradio.co.uk/img/ConfigWebListenBarLogoImageUrl/335.png" group-title="Kaupalliset",Radio Nostalgia
+https://stream-redirect.bauermedia.fi/nostalgia/nostalgia_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="ysari.fi" tvg-logo="https://assets.planetradio.co.uk/img/ConfigWebListenBarLogoImageUrl/426.png" group-title="Kaupalliset",Ysäri
+https://stream-redirect.bauermedia.fi/ysari/ysari_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="kasari.fi" tvg-logo="https://assets.planetradio.co.uk/img/ConfigWebListenBarLogoImageUrl/427.png?ver=1577957742" group-title="Kaupalliset",Kasari
+https://stream-redirect.bauermedia.fi/kasari/kasari_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="radio-classic.fi" tvg-logo="https://assets.planetradio.co.uk/img/ConfigWebListenBarLogoImageUrl/463.png?ver=1583241345" group-title="Kaupalliset",Radio Classic
+https://stream-redirect.bauermedia.fi/classic/classic_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="top51.fi" group-title="Kaupalliset",TOP51
+https://stream-redirect.bauermedia.fi/top51/top51_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="radio-pooki.fi" group-title="Kaupalliset",Radio Pooki
+https://stream-redirect.bauermedia.fi/radiopooki/radiopooki_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="suomirap.fi" group-title="Kaupalliset",SuomiRäp
+https://stream-redirect.bauermedia.fi/suomirap/suomirap_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="tekoalyradio.fi" group-title="Kaupalliset",Tekoälyradio
+https://stream-redirect.bauermedia.fi/tekoalyradio/tekoalyradio_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="radio-helsinki.fi" group-title="Muut",Radio Helsinki
 https://stream.radiohelsinki.fi/stream
-#EXTINF:-1 radio="true" group-title="Muut",Rondo Classic Klasu (FLAC)
+#EXTINF:-1 radio="true" tvg-id="rondo-classic-klasu-flac.fi" group-title="Muut",Rondo Classic Klasu (FLAC)
 https://iradio.fi/klasu.flac
-#EXTINF:-1 radio="true" group-title="Muut",Rondo Classic Klasu
+#EXTINF:-1 radio="true" tvg-id="rondo-classic-klasu.fi" group-title="Muut",Rondo Classic Klasu
 https://iradio.fi/klasu-hi.mp3
-#EXTINF:-1 radio="true" group-title="Muut",Rondo Classic Klasu Pro (FLAC)
+#EXTINF:-1 radio="true" tvg-id="rondo-classic-klasu-pro-flac.fi" group-title="Muut",Rondo Classic Klasu Pro (FLAC)
 https://iradio.fi/klasupro.flac
-#EXTINF:-1 radio="true" group-title="Muut",Rondo Classic Klasu Pro
+#EXTINF:-1 radio="true" tvg-id="rondo-classic-klasu-pro.fi" group-title="Muut",Rondo Classic Klasu Pro
 https://iradio.fi/klasupro-hi.mp3
-#EXTINF:-1 radio="true" group-title="Muut",Radio Dei
+#EXTINF:-1 radio="true" tvg-id="radio-dei.fi" group-title="Muut",Radio Dei
 http://isojako.radiodei.fi:8000/yleisohjelma
-#EXTINF:-1 radio="true" group-title="Muut",Järviradio
+#EXTINF:-1 radio="true" tvg-id="jarviradio.fi" group-title="Muut",Järviradio
 https://jarviradio.radiotaajuus.fi:9000/jr
-#EXTINF:-1 radio="true" group-title="Muut",Radio Musa
+#EXTINF:-1 radio="true" tvg-id="radio-musa.fi" group-title="Muut",Radio Musa
 https://stream.radiojar.com/n6yg5q0z8vzuv
-#EXTINF:-1 radio="true" group-title="Muut",Radio Patmos
+#EXTINF:-1 radio="true" tvg-id="radio-patmos.fi" group-title="Muut",Radio Patmos
 https://s3.yesstreaming.net:7011/radio
-#EXTINF:-1 radio="true" group-title="Muut",Radio Rock Classics
+#EXTINF:-1 radio="true" tvg-id="radio-rock-classics.fi" group-title="Muut",Radio Rock Classics
 https://ext-stream-pl01.nm-elemental.nelonenmedia.fi/HEC/index.m3u8
-#EXTINF:-1 radio="true" group-title="Muut",Radio Rock Lite
+#EXTINF:-1 radio="true" tvg-id="radio-rock-lite.fi" group-title="Muut",Radio Rock Lite
 https://ext-stream-pl02.nm-elemental.nelonenmedia.fi/HEI/index.m3u8
-#EXTINF:-1 radio="true" tvg-logo="https://www.jouluradio.fi/static/jouluradio-favicon.png" group-title="Muut",Jouluradio
+#EXTINF:-1 radio="true" tvg-id="jouluradio.fi" tvg-logo="https://www.jouluradio.fi/static/jouluradio-favicon.png" group-title="Muut",Jouluradio
 https://aud-stream-jouluradio01.nm-elemental.nelonenmedia.fi/master.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Hämeenlinna
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-hameenlinna.fi" group-title="Yle, alueet",Yle Radio Suomi Hämeenlinna
 https://yleradiolive5.akamaized.net/hls/live/20000879/ylers-hml/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Joensuu
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-joensuu.fi" group-title="Yle, alueet",Yle Radio Suomi Joensuu
 https://yleradiolive5.akamaized.net/hls/live/20000880/ylers-joensuu/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Jyväskylä
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-jyvaskyla.fi" group-title="Yle, alueet",Yle Radio Suomi Jyväskylä
 https://yleradiolive5.akamaized.net/hls/live/20000881/ylers-jkl/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Kajaani
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-kajaani.fi" group-title="Yle, alueet",Yle Radio Suomi Kajaani
 https://yleradiolive5.akamaized.net/hls/live/20000882/ylers-kajaani/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Kemi
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-kemi.fi" group-title="Yle, alueet",Yle Radio Suomi Kemi
 https://yleradiolive5.akamaized.net/hls/live/20000883/ylers-kemi/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Kokkola
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-kokkola.fi" group-title="Yle, alueet",Yle Radio Suomi Kokkola
 https://yleradiolive5.akamaized.net/hls/live/20000884/ylers-kokkola/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Kotka
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-kotka.fi" group-title="Yle, alueet",Yle Radio Suomi Kotka
 https://yleradiolive5.akamaized.net/hls/live/20000885/ylers-kotka/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Kuopio
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-kuopio.fi" group-title="Yle, alueet",Yle Radio Suomi Kuopio
 https://yleradiolive5.akamaized.net/hls/live/20000886/ylers-kuopio/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Lahti
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-lahti.fi" group-title="Yle, alueet",Yle Radio Suomi Lahti
 https://yleradiolive5.akamaized.net/hls/live/20000887/ylers-lahti/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Lappeenranta
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-lappeenranta.fi" group-title="Yle, alueet",Yle Radio Suomi Lappeenranta
 https://yleradiolive5.akamaized.net/hls/live/20000888/ylers-lpr/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Mikkeli
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-mikkeli.fi" group-title="Yle, alueet",Yle Radio Suomi Mikkeli
 https://yleradiolive5.akamaized.net/hls/live/20000889/ylers-mikkeli/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Oulu
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-oulu.fi" group-title="Yle, alueet",Yle Radio Suomi Oulu
 https://yleradiolive5.akamaized.net/hls/live/20000890/ylers-oulu/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Pori
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-pori.fi" group-title="Yle, alueet",Yle Radio Suomi Pori
 https://yleradiolive5.akamaized.net/hls/live/20000891/ylers-pori/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Rovaniemi
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-rovaniemi.fi" group-title="Yle, alueet",Yle Radio Suomi Rovaniemi
 https://yleradiolive5.akamaized.net/hls/live/20000892/ylers-rovaniemi/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Tampere
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-tampere.fi" group-title="Yle, alueet",Yle Radio Suomi Tampere
 https://yleradiolive5.akamaized.net/hls/live/20000893/ylers-tampere/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Turku
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-turku.fi" group-title="Yle, alueet",Yle Radio Suomi Turku
 https://yleradiolive5.akamaized.net/hls/live/20000894/ylers-turku/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Seinäjoki
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-seinajoki.fi" group-title="Yle, alueet",Yle Radio Suomi Seinäjoki
 https://yleradiolive5.akamaized.net/hls/live/20000900/ylers-sjk/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Vaasa
+#EXTINF:-1 radio="true" tvg-id="yle-radio-suomi-vaasa.fi" group-title="Yle, alueet",Yle Radio Suomi Vaasa
 https://yleradiolive5.akamaized.net/hls/live/20000901/ylers-vaasa/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Vega Åboland
+#EXTINF:-1 radio="true" tvg-id="yle-vega-aboland.fi" group-title="Yle, alueet",Yle Vega Åboland
 https://yleradiolive5.akamaized.net/hls/live/20000898/ylevega-aboland/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Vega Östnyland
+#EXTINF:-1 radio="true" tvg-id="yle-vega-ostnyland.fi" group-title="Yle, alueet",Yle Vega Östnyland
 https://yleradiolive5.akamaized.net/hls/live/20000895/ylevega-ostnyland/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Vega Västnyland
+#EXTINF:-1 radio="true" tvg-id="yle-vega-vastnyland.fi" group-title="Yle, alueet",Yle Vega Västnyland
 https://yleradiolive5.akamaized.net/hls/live/20000896/ylevega-vastnyland/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Vega Österbotten
+#EXTINF:-1 radio="true" tvg-id="yle-vega-osterbotten.fi" group-title="Yle, alueet",Yle Vega Österbotten
 https://yleradiolive5.akamaized.net/hls/live/20000897/ylevega-osterbotten/256/variant.m3u8
-#EXTINF:-1 radio="true" group-title="Paikalliset",Radio Mega
-https://live-bauerfi.sharp-stream.com/fi_radiomega_128.mp3?direct=true
-#EXTINF:-1 radio="true" tvg-logo="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1590490408/brand_manager/stations/mqf6ugkjdlrsr7m1tb8x.png" group-title="Paikalliset",Radio 957
-https://live-bauerfi.sharp-stream.com/fi_radio957_128.mp3?direct=true
-#EXTINF:-1 radio="true" tvg-logo="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1590476006/brand_manager/stations/gnxolu1alqpmvisgznda.png" group-title="Paikalliset",Radio Pori
-https://live-bauerfi.sharp-stream.com/fi_radiopori_128.mp3?direct=true
-#EXTINF:-1 radio="true" tvg-logo="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1757058708/brand_manager/stations/qbecm3zuewkfkdpho0na.jpg" group-title="Paikalliset",Radio Auran Aallot
-https://live-bauerfi.sharp-stream.com/fi_auranaallot_128.mp3?direct=true
-#EXTINF:-1 radio="true" group-title="Paikalliset",Karjalainen Syke
+#EXTINF:-1 radio="true" tvg-id="radio-mega.fi" group-title="Paikalliset",Radio Mega
+https://stream-redirect.bauermedia.fi/radiomega/radiomega_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="radio-957.fi" tvg-logo="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1590490408/brand_manager/stations/mqf6ugkjdlrsr7m1tb8x.png" group-title="Paikalliset",Radio 957
+https://stream-redirect.bauermedia.fi/radio957/radio957_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="radio-pori.fi" tvg-logo="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1590476006/brand_manager/stations/gnxolu1alqpmvisgznda.png" group-title="Paikalliset",Radio Pori
+https://stream-redirect.bauermedia.fi/radiopori/radiopori_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="radio-auran-aallot.fi" tvg-logo="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1757058708/brand_manager/stations/qbecm3zuewkfkdpho0na.jpg" group-title="Paikalliset",Radio Auran Aallot
+https://stream-redirect.bauermedia.fi/auranaallot/auranaallot_128.mp3?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein
+#EXTINF:-1 radio="true" tvg-id="karjalainen-syke.fi" group-title="Paikalliset",Karjalainen Syke
 https://radio.diks.fi/karjalainensyke
-#EXTINF:-1 radio="true" group-title="Paikalliset",Radio Keskisuomalainen
+#EXTINF:-1 radio="true" tvg-id="radio-keskisuomalainen.fi" group-title="Paikalliset",Radio Keskisuomalainen
 https://cast.radiokeskisuomalainen.fi/radiokeskisuomalainen
-#EXTINF:-1 radio="true" group-title="Paikalliset",Savon Aallot
+#EXTINF:-1 radio="true" tvg-id="savon-aallot.fi" group-title="Paikalliset",Savon Aallot
 https://cast.savonaallot.fi/savonaallot
-#EXTINF:-1 radio="true" group-title="Paikalliset",Radio Voima
+#EXTINF:-1 radio="true" tvg-id="radio-voima.fi" group-title="Paikalliset",Radio Voima
 https://cast2.radiovoima.fi/voima.mp3
-#EXTINF:-1 radio="true" group-title="Paikalliset",Radio Tempo
+#EXTINF:-1 radio="true" tvg-id="radio-tempo.fi" group-title="Paikalliset",Radio Tempo
 https://cast.radiotempo.fi/radiotempo
-#EXTINF:-1 radio="true" group-title="Paikalliset",Kaupunkiradio
+#EXTINF:-1 radio="true" tvg-id="kaupunkiradio.fi" group-title="Paikalliset",Kaupunkiradio
 https://kaupunkiradio.radiotaajuus.fi:9013/radio
-#EXTINF:-1 radio="true" group-title="Paikalliset",Ålands Radio
+#EXTINF:-1 radio="true" tvg-id="alands-radio.fi" group-title="Paikalliset",Ålands Radio
 https://stream.alandsradio.ax/stream.mp3
-#EXTINF:-1 radio="true" group-title="Paikalliset",Sea FM
+#EXTINF:-1 radio="true" tvg-id="sea-fm.fi" group-title="Paikalliset",Sea FM
 https://s3.myradiostream.com/4976/listen.mp3
-#EXTINF:-1 radio="true" group-title="Paikalliset",Radio Vaasa
+#EXTINF:-1 radio="true" tvg-id="radio-vaasa.fi" group-title="Paikalliset",Radio Vaasa
 https://stream.protonbroadcast.com:8443/radiovaasa.mp3
-#EXTINF:-1 radio="true" group-title="Paikalliset",Finest FM
+#EXTINF:-1 radio="true" tvg-id="finest-fm.fi" group-title="Paikalliset",Finest FM
 https://shoutcast.finestfm.fi/;
-#EXTINF:-1 radio="true" group-title="Paikalliset",Roll FM
+#EXTINF:-1 radio="true" tvg-id="roll-fm.fi" group-title="Paikalliset",Roll FM
 https://rollfm.online/
-#EXTINF:-1 radio="true" group-title="Paikalliset",Radio Kaleva
+#EXTINF:-1 radio="true" tvg-id="radio-kaleva.fi" group-title="Paikalliset",Radio Kaleva
 https://radiokaleva.digitacdn.net/radio/kaleva/master.m3u8
-#EXTINF:-1 radio="true" group-title="Paikalliset",Radio Ramona
+#EXTINF:-1 radio="true" tvg-id="radio-ramona.fi" group-title="Paikalliset",Radio Ramona
 https://stream.protonbroadcast.com:8443/ramona.mp3
-#EXTINF:-1 radio="true" group-title="Paikalliset",Radio SUN
+#EXTINF:-1 radio="true" tvg-id="radio-sun.fi" group-title="Paikalliset",Radio SUN
 https://st.downtime.fi/sun.mp3
-#EXTINF:-1 radio="true" group-title="Paikalliset",Radio Sandels
+#EXTINF:-1 radio="true" tvg-id="radio-sandels.fi" group-title="Paikalliset",Radio Sandels
 https://radiosandels.radiotaajuus.fi:9050/radio
-#EXTINF:-1 radio="true" group-title="Paikalliset",Nooa FM
+#EXTINF:-1 radio="true" tvg-id="nooa-fm.fi" group-title="Paikalliset",Nooa FM
 https://radiotaajuus.fi:9900/nooafm
