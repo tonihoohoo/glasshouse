@@ -104,12 +104,12 @@
      * provider, which may allow only one.
      */
     var tvGuide = {}, tvGuideTimer = null, tvGuideRead = false;
-    // logo7: judged again since one found for the TV's own channel has copies for one colour and for a white tile.
-    var LOGO_KEY = 'glasshouse.iptv.logo7.';
+    // logo8: judged again since a playlist's that fills its box has a copy for one colour, as one found for the TV's own channel has.
+    var LOGO_KEY = 'glasshouse.iptv.logo8.';
     // What earlier ones kept, copies of pictures among it.
     try {
       Object.keys(window.localStorage).forEach(function (k) {
-        if (/^glasshouse\.iptv\.logo[4-6]\./.test(k)) window.localStorage.removeItem(k);
+        if (/^glasshouse\.iptv\.logo[4-7]\./.test(k)) window.localStorage.removeItem(k);
       });
     } catch (e) {}
 
@@ -138,7 +138,7 @@
      */
     function isFound(src) { return /[?&]look=found$/.test(src || ''); }
     function oneOf(src) {
-      if (!isFound(src) || ownColours()) return null;
+      if (ownColours()) return null;
       try { return window.localStorage.getItem(LOGO_KEY + 'one.' + src); } catch (e) { return null; }
     }
     /*
@@ -285,6 +285,67 @@
       } catch (e) { return null; }
     }
 
+    /*
+     * A playlist's logo that fills its box, as radio stations' do, for one
+     * colour: the box is taken away and what is drawn on it stays, cut to its
+     * edges, so that it is as large as a logo on nothing. The box is what its
+     * corners are, blended between them; where top and bottom differ, what
+     * each row's ends are. Null for a photo or anything else without a clear
+     * box: that keeps its colours.
+     */
+    function boxCopy(img) {
+      try {
+        var w = Math.min(img.naturalWidth, 320), hh = Math.max(1, Math.round(w * img.naturalHeight / img.naturalWidth));
+        if (w < 16 || hh < 16) return null;
+        var c = document.createElement('canvas');
+        c.width = w; c.height = hh;
+        var g = c.getContext('2d');
+        // See-through corners, as a round one's, count as white.
+        g.fillStyle = '#fff';
+        g.fillRect(0, 0, w, hh);
+        g.drawImage(img, 0, 0, w, hh);
+        var data = g.getImageData(0, 0, w, hh), px = data.data, edge = 3;
+        var at = function (x, y) { var i = (y * w + x) * 4; return [px[i], px[i + 1], px[i + 2]]; };
+        var far = function (a, b) { return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2])); };
+        var tl = at(edge, edge), tr = at(w - 1 - edge, edge), bl = at(edge, hh - 1 - edge), br = at(w - 1 - edge, hh - 1 - edge);
+        var byRow = Math.max(far(tl, bl), far(tr, br)) > 60;
+        var x, y, drawn = 0, between = 0, inside = 0, x0 = w, x1 = -1, y0 = hh, y1 = -1, alpha = [];
+        for (y = 0; y < hh; y++) {
+          var v = y / (hh - 1), l = byRow ? at(edge, y) : null, rt = byRow ? at(w - 1 - edge, y) : null;
+          var gap = 0, begun = false;
+          for (x = 0; x < w; x++) {
+            var u = x / (w - 1), i = (y * w + x) * 4, off = 0;
+            for (var k = 0; k < 3; k++) {
+              var box = byRow ? l[k] * (1 - u) + rt[k] * u : (tl[k] * (1 - u) + tr[k] * u) * (1 - v) + (bl[k] * (1 - u) + br[k] * u) * v;
+              off = Math.max(off, Math.abs(px[i + k] - box));
+            }
+            // Shaded between, so that the edges stay smooth. A picture's own rim is no part of it.
+            var a = x < 2 || y < 2 || x > w - 3 || y > hh - 3 ? 0 : Math.max(0, Math.min(1, (off - 35) / 65));
+            alpha.push(a);
+            if (a > 0.9) { drawn++; inside += begun ? gap : 0; begun = true; gap = 0; }
+            else if (a > 0.1) between++;
+            else gap++;
+            if (a > 0.5) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+          }
+        }
+        // Filled nearly all over, as an oval badge, it needs lettering cut out of it to be read by.
+        if (drawn < w * hh * 0.02 || between > w * hh * 0.2 || (drawn > w * hh * 0.35 && inside < drawn * 0.04)) return null;
+        for (var p = 0; p < alpha.length; p++) px[p * 4 + 3] = Math.round(255 * alpha[p]);
+        g.putImageData(data, 0, 0);
+        var cw = x1 - x0 + 1, ch = y1 - y0 + 1, fit = Math.min(1, 160 / cw), out = document.createElement('canvas');
+        out.width = Math.max(1, Math.round(cw * fit)); out.height = Math.max(1, Math.round(ch * fit));
+        out.getContext('2d').drawImage(c, x0, y0, cw, ch, 0, 0, out.width, out.height);
+        return out.toDataURL('image/png');
+      } catch (e) { return null; }
+    }
+    // Copies of a playlist's logos kept, at most: a provider's can have thousands of channels.
+    var BOX_COPIES_MAX = 300;
+    function boxCopies() {
+      try {
+        return Object.keys(window.localStorage).filter(function (k) { return k.indexOf(LOGO_KEY + 'one.') === 0; }).length;
+      } catch (e) { return BOX_COPIES_MAX; }
+    }
+
     // A found logo with what is white or grey in it turned dark and its colours as they are, or null.
     function inkCopy(img) {
       try {
@@ -359,6 +420,10 @@
         if (copy) try { window.localStorage.setItem(LOGO_KEY + 'one.' + judged, copy); } catch (e) {}
         copy = / pale$/.test(look) ? inkCopy(img) : null;
         if (copy) try { window.localStorage.setItem(LOGO_KEY + 'ink.' + judged, copy); } catch (e) {}
+      }
+      else if (/^plate/.test(look) && boxCopies() < BOX_COPIES_MAX) {
+        var bare = boxCopy(img);
+        if (bare) try { window.localStorage.setItem(LOGO_KEY + 'one.' + judged, bare); } catch (e) {}
       }
       var one = oneOf(judged), inked = one ? '' : inkHtml(judged);
       var same = /** @type {NodeListOf<HTMLImageElement>} */ (document.querySelectorAll('.glyph img[data-judge]'));
