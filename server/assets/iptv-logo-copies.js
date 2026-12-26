@@ -1,7 +1,6 @@
 /*
  * iptv-logo-copies.js - the logos found for the TV's own channels
- * (lib/iptv-logos), redrawn for where they are shown, and a playlist's that
- * fill a box (bare)
+ * (lib/iptv-logos), redrawn for where they are shown
  *
  * They are colour pictures made for one background. White lettering stands on
  * nothing in some (STAR Channel) and inside a coloured box in others (MTV3),
@@ -11,8 +10,6 @@
 (function () {
   // As large as a logo is drawn in the lists, the guide and the tiles.
   var MAX_W = 160, MAX_H = 80;
-  // A logo's place in the guide, 72 by 34.
-  var SHAPE = 72 / 34;
   var WHITE = 1, BLACK = 2;
 
   function draw(img) {
@@ -152,78 +149,7 @@
     } catch (e) { return null; }
   }
 
-  /*
-   * A playlist's logo that fills its box, as radio stations' do, for one
-   * colour: the box is taken away and what is drawn on it stays, cut to its
-   * edges, so that it is as large as a logo on nothing. The box is what its
-   * corners are, blended between them; where top and bottom differ, what
-   * each row's ends are. Null for a photo or anything else without a clear
-   * box: that keeps its colours.
-   */
-  function bare(img) {
-    try {
-      var w = Math.min(img.naturalWidth, 320), hh = Math.max(1, Math.round(w * img.naturalHeight / img.naturalWidth));
-      if (w < 16 || hh < 16) return null;
-      var c = document.createElement('canvas');
-      c.width = w; c.height = hh;
-      var g = c.getContext('2d');
-      // See-through corners, as a round one's, count as white.
-      g.fillStyle = '#fff';
-      g.fillRect(0, 0, w, hh);
-      g.drawImage(img, 0, 0, w, hh);
-      var data = g.getImageData(0, 0, w, hh), px = data.data, edge = 3;
-      var at = function (x, y) { var i = (y * w + x) * 4; return [px[i], px[i + 1], px[i + 2]]; };
-      var far = function (a, b) { return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2])); };
-      var tl = at(edge, edge), tr = at(w - 1 - edge, edge), bl = at(edge, hh - 1 - edge), br = at(w - 1 - edge, hh - 1 - edge);
-      var byRow = Math.max(far(tl, bl), far(tr, br)) > 60;
-      var x, y, drawn = 0, between = 0, inside = 0, x0 = w, x1 = -1, y0 = hh, y1 = -1, alpha = [];
-      for (y = 0; y < hh; y++) {
-        var v = y / (hh - 1), l = byRow ? at(edge, y) : null, rt = byRow ? at(w - 1 - edge, y) : null;
-        var gap = 0, begun = false;
-        for (x = 0; x < w; x++) {
-          var u = x / (w - 1), i = (y * w + x) * 4, off = 0;
-          for (var k = 0; k < 3; k++) {
-            var box = byRow ? l[k] * (1 - u) + rt[k] * u : (tl[k] * (1 - u) + tr[k] * u) * (1 - v) + (bl[k] * (1 - u) + br[k] * u) * v;
-            off = Math.max(off, Math.abs(px[i + k] - box));
-          }
-          // Shaded between, so that the edges stay smooth. A picture's own rim is no part of it.
-          var a = x < 2 || y < 2 || x > w - 3 || y > hh - 3 ? 0 : Math.max(0, Math.min(1, (off - 35) / 65));
-          alpha.push(a);
-          if (a > 0.9) { drawn++; inside += begun ? gap : 0; begun = true; gap = 0; }
-          else if (a > 0.1) between++;
-          else gap++;
-          if (a > 0.5) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-        }
-      }
-      // Filled nearly all over, as an oval badge, it needs lettering cut out of it to be read by.
-      if (drawn < w * hh * 0.02 || between > w * hh * 0.2 || (drawn > w * hh * 0.35 && inside < drawn * 0.04)) return null;
-      for (var p = 0; p < alpha.length; p++) px[p * 4 + 3] = Math.round(255 * alpha[p]);
-      g.putImageData(data, 0, 0);
-      var cw = x1 - x0 + 1, ch = y1 - y0 + 1, fit = Math.min(1, MAX_W / cw), out = document.createElement('canvas');
-      out.width = Math.max(1, Math.round(cw * fit)); out.height = Math.max(1, Math.round(ch * fit));
-      out.getContext('2d').drawImage(c, x0, y0, cw, ch, 0, 0, out.width, out.height);
-      return { one: out.toDataURL('image/png'), own: closer(img, x0 / w, y0 / hh, cw / w, ch / hh) };
-    } catch (e) { return null; }
-  }
-  /*
-   * In its own colours: the box is kept, but only as much of it as fits the
-   * lettering (x, y, wide and high, as shares of the picture) in the lists'
-   * wide place for a logo.
-   */
-  function closer(img, x, y, wide, high) {
-    var iw = img.naturalWidth, ih = img.naturalHeight, edge = 0.06 * iw;
-    var cw = Math.min(iw, wide * iw + 2 * edge), ch = Math.min(ih, high * ih + 2 * edge);
-    if (cw < ch * SHAPE) cw = Math.min(iw, ch * SHAPE);
-    else ch = Math.min(ih, cw / SHAPE);
-    var x0 = Math.max(0, Math.min(iw - cw, (x + wide / 2) * iw - cw / 2));
-    var y0 = Math.max(0, Math.min(ih - ch, (y + high / 2) * ih - ch / 2));
-    var c = document.createElement('canvas'), fit = Math.min(1, MAX_W / cw, MAX_H / ch);
-    c.width = Math.max(1, Math.round(cw * fit)); c.height = Math.max(1, Math.round(ch * fit));
-    c.getContext('2d').drawImage(img, x0, y0, cw, ch, 0, 0, c.width, c.height);
-    return c.toDataURL('image/png');
-  }
-
-  var api = { one: one, ink: ink, bare: bare };
+  var api = { one: one, ink: ink };
   if (typeof window !== 'undefined') /** @type {any} */ (window).TVWebLogoCopies = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

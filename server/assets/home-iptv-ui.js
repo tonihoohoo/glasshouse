@@ -104,15 +104,15 @@
      * provider, which may allow only one.
      */
     var tvGuide = {}, tvGuideTimer = null, tvGuideRead = false;
-    // logo9: judged again since a playlist's that fills a box has copies too.
-    var LOGO_KEY = 'glasshouse.iptv.logo9.';
-    // What earlier ones kept, copies of pictures among it.
+    // logo5: judged again since a white one is told apart, for the lists' white row in focus.
+    var LOGO_KEY = 'glasshouse.iptv.logo5.';
+    // What logo4 kept, copies of pictures among it.
     function dropLogos(prefix) {
       try {
         Object.keys(window.localStorage).forEach(function (k) { if (k.indexOf(prefix) === 0) window.localStorage.removeItem(k); });
       } catch (e) {}
     }
-    [4, 5, 6, 7, 8].forEach(function (n) { dropLogos('glasshouse.iptv.logo' + n + '.'); });
+    dropLogos('glasshouse.iptv.logo4.');
 
     /*
      * A channel's logo as type. Its look is decided once, from its pixels, and
@@ -136,12 +136,11 @@
      * One found for the TV's own channel (lib/iptv-logos) is a colour picture,
      * redrawn (iptv-logo-copies.js) and kept beside its look: 'one.' for one
      * colour, and 'ink.' for a white tile or row in focus in its own colours,
-     * a second picture that the stylesheets show there. A playlist's in a box
-     * has 'one.' without the box, and 'own.' with only as much of it as it needs.
+     * a second picture that the stylesheets show there.
      */
     function isFound(src) { return /[?&]look=found$/.test(src || ''); }
     function copyOf(kind, src) {
-      if (ownColours() !== (kind !== 'one.')) return null;
+      if (!isFound(src) || ownColours() !== (kind === 'ink.')) return null;
       try { return window.localStorage.getItem(LOGO_KEY + kind + src); } catch (e) { return null; }
     }
     function inkHtml(src) {
@@ -161,17 +160,6 @@
         try { keep(); } catch (e2) {}
       }
       return !!one;
-    }
-    // A provider's can have thousands: past this many the rest are drawn as they come.
-    var BARE_MAX = 120;
-    function keepBare(img, src) {
-      try {
-        var kept = Object.keys(window.localStorage).filter(function (k) { return k.indexOf(LOGO_KEY + 'one.') === 0; });
-        var bare = kept.length < BARE_MAX && /** @type {any} */ (window).TVWebLogoCopies.bare(img);
-        if (!bare) return;
-        window.localStorage.setItem(LOGO_KEY + 'one.' + src, bare.one);
-        window.localStorage.setItem(LOGO_KEY + 'own.' + src, bare.own);
-      } catch (e) {}
     }
     function hasLogo(it) {
       if (!it.logo || !logosShown()) return false;
@@ -197,7 +185,6 @@
       }
       var one = look ? copyOf('one.', it.logo) : null, ink = look ? inkHtml(it.logo) : '';
       if (one) { src = one; look = 'mark'; }
-      else if (look) src = copyOf('own.', it.logo) || src;
       if (ink) look += ' paired';
       return '<img src="' + esc(src) + '" alt=""' + (named ? ' data-name="' + esc(it.name) + '"' : '') +
         (look === 'lit' ? ' data-was="' + esc(it.logo) + '"' : '') +
@@ -323,11 +310,10 @@
         look = look.replace(' pale', '');
         if (!keepCopies(img, img.getAttribute('src'), look) && look === 'mark') look = 'plate';
       }
-      else if (/^plate/.test(look)) keepBare(img, img.getAttribute('src'));
       try { window.localStorage.setItem(LOGO_KEY + img.getAttribute('src'), look); } catch (e) {}
       // Every copy of this logo on the page, at once: by its address as judged, as a lit one's changes.
       var judged = img.getAttribute('src');
-      var one = copyOf('one.', judged), own = copyOf('own.', judged), inked = inkHtml(judged);
+      var one = copyOf('one.', judged), inked = inkHtml(judged);
       var same = /** @type {NodeListOf<HTMLImageElement>} */ (document.querySelectorAll('.glyph img[data-judge]'));
       for (var i = 0; i < same.length; i++) {
         if (same[i].getAttribute('src') !== judged) continue;
@@ -337,7 +323,7 @@
         if (look === 'none') { /** @type {any} */ (same[i]).onerror(); continue; }
         same[i].className = one ? 'mark' : lookClass(look) + (inked ? ' paired' : '');
         if (inked) same[i].insertAdjacentHTML('afterend', inked);
-        if (one || own) same[i].src = one || own;
+        if (one) same[i].src = one;
         else if (look === 'lit') { same[i].setAttribute('data-was', judged); same[i].src = lit; }
         same[i].removeAttribute('data-judge');
         same[i].style.visibility = '';
