@@ -1358,6 +1358,7 @@ function homeTvTunerHtml() {
     <div class="iptv-source-acts"><button type="button" class="pill pill-toggle ${u.on ? 'good' : 'idle'}" id="iptv-tuner" aria-label="${esc(t('home.tv.tunerTitle', 'This TV’s own channels'))}" aria-pressed="${u.on}" ${iptvWritable() && !iptvTunerBusy ? '' : 'disabled'} onclick="homeTvSetTuner(${u.on ? 'false' : 'true'})">${esc(u.on ? t('common.on', 'On') : t('common.off', 'Off'))}</button></div>
     ${homeTvTunerWhereHtml(u)}
     ${homeTvTunerLogosHtml(u)}
+    ${homeTvLogoSourceHtml(u)}
   </div>`;
 }
 // Logos the TV has none for, looked up on GitHub (lib/iptv-logos). Left out where the TV has them all.
@@ -1365,12 +1366,39 @@ function homeTvTunerLogosHtml(u) {
   const l = u.logos;
   if (!u.on || !l || !(l.wanted || l.on)) return '';
   const state = !l.on ? '' : l.busy ? t('home.tv.tunerLogosBusy', 'Looking for logos…')
-    : l.error && !l.found ? l.error : t('home.tv.tunerLogosFound', 'Found {n} of {total}', { n: l.found.toLocaleString(), total: l.wanted.toLocaleString() });
+    : l.error && !l.found ? l.error : homeTvLogosFound(l.found, l.wanted);
   return `<div class="iptv-source-opt" id="iptv-tuner-logos-row">
     <div class="iptv-source-main"><span class="iptv-source-name">${esc(t('home.tv.tunerLogos', 'Find missing logos'))}</span>
       <div class="iptv-source-meta">${esc(t('home.tv.tunerLogosDesc', 'Gets logos the TV doesn’t have from tv-logos, a public collection on GitHub, by channel name.'))}${state ? ' ' + esc(state) : ''}</div></div>
     <button type="button" class="pill pill-toggle ${l.on ? 'good' : 'idle'}" id="iptv-tuner-logos" aria-label="${esc(t('home.tv.tunerLogos', 'Find missing logos'))}" aria-pressed="${l.on}" ${iptvWritable() && !iptvTunerBusy ? '' : 'disabled'} onclick="homeTvPostTuner({ logos: ${l.on ? 'false' : 'true'} })">${esc(l.on ? t('common.on', 'On') : t('common.off', 'Off'))}</button>
   </div>`;
+}
+function homeTvLogosFound(n, total) { return t('home.tv.tunerLogosFound', 'Found {n} of {total}', { n: n.toLocaleString(), total: total.toLocaleString() }); }
+// The owner's own address for them, looked at first. Only its host is shown: a secret gist's address is all it takes to read it.
+let iptvLogoDraft = '';
+function homeTvLogoSourceHtml(u) {
+  const l = u.logos;
+  if (!u.on || !l || !l.on) return '';
+  const dis = iptvWritable() && !iptvTunerBusy && !l.busy ? '' : 'disabled';
+  const name = esc(t('home.tv.logoSource', 'Your own logos'));
+  const acts = l.source
+    ? `<button type="button" class="pill idle" id="iptv-logo-again" ${dis} onclick="homeTvPostTuner({ logos: true })">${esc(t('home.tv.refresh', 'Refresh'))}</button>
+      <button type="button" class="pill idle" id="iptv-logo-remove" ${dis} onclick="homeTvPostTuner({ logoSource: '' })">${esc(t('common.remove', 'Remove'))}</button>`
+    : `<input id="iptv-logo-source" class="iptv-logo-source" type="url" autocomplete="off" spellcheck="false" aria-label="${name}" placeholder="https://" value="${esc(iptvLogoDraft)}" ${dis} oninput="iptvLogoDraft = this.value">
+      <button type="submit" class="pill idle" id="iptv-logo-save" ${dis}>${esc(t('apps.pages.save', 'Save'))}</button>`;
+  return `<form class="iptv-source-opt" id="iptv-logo-source-row" onsubmit="event.preventDefault(); homeTvSetLogoSource()">
+    <div class="iptv-source-main"><span class="iptv-source-name">${name}</span>
+      <div class="iptv-source-meta">${l.source ? esc(l.source) + (l.busy ? '' : ' · ' + esc(l.error || homeTvLogosFound(l.own, l.wanted)))
+        : esc(t('home.tv.logoSourceDesc', 'Looked at first. The link to a gist, a GitHub repository or a folder on the web, with PNG files named after the channels, such as bbc-one.png.'))}</div></div>
+    <div class="iptv-source-acts">${acts}</div>
+  </form>`;
+}
+async function homeTvSetLogoSource() {
+  const link = iptvLogoDraft.trim();
+  if (!link) return;
+  if (!/^https?:\/\/[^\s/]+\S*$/i.test(link)) return showErr(t('home.tv.logoSourceBad', 'The link must start with http:// or https://.'));
+  await homeTvPostTuner({ logoSource: link });
+  if (homeTv && homeTv.tuner && homeTv.tuner.logos && homeTv.tuner.logos.source) { iptvLogoDraft = ''; renderHomeTv(); }
 }
 // Where OK opens them. Left out on a TV whose channels only LG's Live TV can show (lib/iptv-tuner, lg).
 function homeTvTunerWhereHtml(u) {

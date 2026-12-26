@@ -65,6 +65,8 @@ var movedFn = function () {};
 // A logo for a channel the TV has none for, by its name (lib/iptv-logos).
 /** @type {function(string): string|null} */
 var logoFor = function () { return null; };
+/** @type {function(string): string} */
+var logoVersion = function () { return ''; };
 var byKey = {};
 var reading = null;
 var askedAt = 0;
@@ -82,7 +84,7 @@ function isArray(v) { return Object.prototype.toString.call(v) === '[object Arra
 
 /**
  * @param {{ file: string, luna: any, nowMs?: function(): number, supported?: function(): boolean, onChange?: function(): void,
- *   used?: function(): Object<string, boolean>, onMoved?: function(Object<string, string>): void, logoFor?: function(string): string|null }} opts
+ *   used?: function(): Object<string, boolean>, onMoved?: function(Object<string, string>): void, logoFor?: function(string): string|null, logoVersion?: function(string): string }} opts
  */
 function init(opts) {
   file = opts.file;
@@ -93,6 +95,7 @@ function init(opts) {
   if (opts.used) usedFn = opts.used;
   if (opts.onMoved) movedFn = opts.onMoved;
   if (opts.logoFor) logoFor = opts.logoFor;
+  if (opts.logoVersion) logoVersion = opts.logoVersion;
 }
 
 function load(isOn) {
@@ -344,6 +347,11 @@ function logoAllowed(f) {
 var FOUND = 'f';
 function logoId(c) { return c.logo ? c.key : !c.radio && logoFor(c.name) ? FOUND + c.key : ''; }
 function isFound(id) { return id.charAt(0) === FOUND; }
+// Changes with the picture of a found one, or ''.
+function foundVersion(id) {
+  var c = isFound(id) && channel(id.slice(1));
+  return c ? logoVersion(c.name) : '';
+}
 
 // The names of the channels the TV has no logo for.
 function withoutLogo() { return list.channels.filter(function (c) { return !c.logo && !c.radio; }).map(function (c) { return c.name; }); }
@@ -622,6 +630,6 @@ function status() {
 module.exports = {
   ID: ID, GROUP: GROUP,
   init: init, load: load, setOn: setOn, active: active, refresh: refresh, freshen: freshen, added: added, place: place, keyFor: keyFor, channel: channel,
-  logoPath: logoPath, logoId: logoId, isFound: isFound, withoutLogo: withoutLogo, schedule: schedule, nowNext: nowNext, nowNextOf: nowNextOf, open: open, tune: tune, picture: picture, status: status,
+  logoPath: logoPath, logoId: logoId, isFound: isFound, foundVersion: foundVersion, withoutLogo: withoutLogo, schedule: schedule, nowNext: nowNext, nowNextOf: nowNextOf, open: open, tune: tune, picture: picture, status: status,
   isBlock: function (v) { return BLOCK_RE.test(v); }
 };
