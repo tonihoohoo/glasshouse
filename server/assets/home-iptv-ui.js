@@ -28,7 +28,6 @@
     var parkPreview = h.parkPreview;
     var postJson = h.postJson;
     var previewMuted = h.previewMuted;
-    var muteStream = h.muteStream;
     var previewState = h.previewState;
     var releaseVideo = h.releaseVideo;
     var render = h.render;
@@ -868,7 +867,6 @@
         tvStream.onState = playerState;
         iptvPlayer.promote();
         $('pvVideo').muted = false;
-        muteStream();
         pv.className = 'on full';
         expandFrom(pv, from);
         // The same stream, now full screen.
@@ -1372,7 +1370,6 @@
       if (keep) {
         tvStream.muted = previewMuted();
         $('pvVideo').muted = tvStream.muted;
-        muteStream();
         pv.className = 'on';
         tilePreview.target = { key: 'tv' + it.id, row: rowOf(it), col: indexIn(items(rowOf(it)), it.id), item: it, port: 0, tv: true };
         tilePreview.playing = true;
