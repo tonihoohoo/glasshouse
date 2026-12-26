@@ -1,18 +1,18 @@
 #EXTM3U
 #EXTINF:-1 radio="true" group-title="Yle",Yle Radio 1
-https://yleradiolive5.akamaized.net/hls/live/20000869/yleradio1/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000869/yleradio1/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle",Yle Radio Suomi
-https://yleradiolive5.akamaized.net/hls/live/20000871/ylers/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000871/ylers/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle",YleX
-https://yleradiolive5.akamaized.net/hls/live/20000870/ylex/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000870/ylex/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle",Yle Klassinen
-https://yleradiolive5.akamaized.net/hls/live/20000872/yleklassinen/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000872/yleklassinen/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle",Yle Vega
-https://yleradiolive5.akamaized.net/hls/live/20000878/ylevega/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000878/ylevega/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle",Yle X3M
-https://yleradiolive5.akamaized.net/hls/live/20000877/ylex3m/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000877/ylex3m/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle",Yle Sámi Radio
-https://yleradiolive5.akamaized.net/hls/live/20000899/ylesami/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000899/ylesami/256/variant.m3u8
 #EXTINF:-1 radio="true" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/Suomipop_2560x2560.jpg?itok=PbwAfqXn" group-title="Kaupalliset",Radio Suomipop
 https://aud-stream-suomipop.nm-elemental.nelonenmedia.fi/playlist.m3u8
 #EXTINF:-1 radio="true" tvg-logo="https://static.novelist.nelonenmedia.fi/files/styles/1_360x360/s3/promo-items/square/2024/RadioRock_2560x2560.jpg?itok=-t2L8AEt" group-title="Kaupalliset",Radio Rock
@@ -86,49 +86,49 @@ https://ext-stream-pl02.nm-elemental.nelonenmedia.fi/HEI/index.m3u8
 #EXTINF:-1 radio="true" tvg-logo="https://www.jouluradio.fi/static/jouluradio-favicon.png" group-title="Muut",Jouluradio
 https://aud-stream-jouluradio01.nm-elemental.nelonenmedia.fi/master.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Hämeenlinna
-https://yleradiolive5.akamaized.net/hls/live/20000879/ylers-hml/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000879/ylers-hml/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Joensuu
-https://yleradiolive5.akamaized.net/hls/live/20000880/ylers-joensuu/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000880/ylers-joensuu/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Jyväskylä
-https://yleradiolive5.akamaized.net/hls/live/20000881/ylers-jkl/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000881/ylers-jkl/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Kajaani
-https://yleradiolive5.akamaized.net/hls/live/20000882/ylers-kajaani/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000882/ylers-kajaani/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Kemi
-https://yleradiolive5.akamaized.net/hls/live/20000883/ylers-kemi/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000883/ylers-kemi/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Kokkola
-https://yleradiolive5.akamaized.net/hls/live/20000884/ylers-kokkola/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000884/ylers-kokkola/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Kotka
-https://yleradiolive5.akamaized.net/hls/live/20000885/ylers-kotka/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000885/ylers-kotka/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Kuopio
-https://yleradiolive5.akamaized.net/hls/live/20000886/ylers-kuopio/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000886/ylers-kuopio/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Lahti
-https://yleradiolive5.akamaized.net/hls/live/20000887/ylers-lahti/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000887/ylers-lahti/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Lappeenranta
-https://yleradiolive5.akamaized.net/hls/live/20000888/ylers-lpr/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000888/ylers-lpr/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Mikkeli
-https://yleradiolive5.akamaized.net/hls/live/20000889/ylers-mikkeli/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000889/ylers-mikkeli/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Oulu
-https://yleradiolive5.akamaized.net/hls/live/20000890/ylers-oulu/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000890/ylers-oulu/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Pori
-https://yleradiolive5.akamaized.net/hls/live/20000891/ylers-pori/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000891/ylers-pori/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Rovaniemi
-https://yleradiolive5.akamaized.net/hls/live/20000892/ylers-rovaniemi/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000892/ylers-rovaniemi/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Tampere
-https://yleradiolive5.akamaized.net/hls/live/20000893/ylers-tampere/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000893/ylers-tampere/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Turku
-https://yleradiolive5.akamaized.net/hls/live/20000894/ylers-turku/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000894/ylers-turku/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Seinäjoki
-https://yleradiolive5.akamaized.net/hls/live/20000900/ylers-sjk/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000900/ylers-sjk/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Radio Suomi Vaasa
-https://yleradiolive5.akamaized.net/hls/live/20000901/ylers-vaasa/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000901/ylers-vaasa/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Vega Åboland
-https://yleradiolive5.akamaized.net/hls/live/20000898/ylevega-aboland/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000898/ylevega-aboland/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Vega Östnyland
-https://yleradiolive5.akamaized.net/hls/live/20000895/ylevega-ostnyland/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000895/ylevega-ostnyland/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Vega Västnyland
-https://yleradiolive5.akamaized.net/hls/live/20000896/ylevega-vastnyland/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000896/ylevega-vastnyland/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Yle, alueet",Yle Vega Österbotten
-https://yleradiolive5.akamaized.net/hls/live/20000897/ylevega-osterbotten/master.m3u8
+https://yleradiolive5.akamaized.net/hls/live/20000897/ylevega-osterbotten/256/variant.m3u8
 #EXTINF:-1 radio="true" group-title="Paikalliset",Radio Mega
 https://live-bauerfi.sharp-stream.com/fi_radiomega_128.mp3?direct=true
 #EXTINF:-1 radio="true" tvg-logo="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1590490408/brand_manager/stations/mqf6ugkjdlrsr7m1tb8x.png" group-title="Paikalliset",Radio 957
